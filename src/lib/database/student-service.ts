@@ -1,10 +1,15 @@
-import { doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
+import { addDoc, collection, doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 import { getFirebaseDb } from "@/lib/firebase/client";
+import type { LearningMemoryItem, TopicWeaknessRecord } from "@/lib/ai/learning-memory";
 import type {
   ActivityRecord,
   ChapterProgressRecord,
+  ChatSessionRecord,
   ClassOption,
   ParentalConsentRecord,
+  QuizAttemptRecord,
+  SavedItemRecord,
+  StoredStudyPlan,
   StudentPreferences,
   StudentProfile,
   SubjectId,
@@ -33,6 +38,7 @@ export function createInitialStudentProfile(params: {
   parentalConsent?: ParentalConsentRecord;
 }): StudentProfile {
   const now = new Date().toISOString();
+  const today = getTodayDateString();
   return {
     uid: params.uid,
     name: params.name.trim(),
@@ -52,11 +58,29 @@ export function createInitialStudentProfile(params: {
       startedAt: now,
     },
     todayStudyMinutes: 0,
-    todayStudyDate: getTodayDateString(),
+    todayStudyDate: today,
+    aiUsageDate: today,
+    aiMessagesToday: 0,
     chapterProgress: {},
     recentActivity: [],
+    weaknesses: [],
+    learningMemory: [],
+    quizAttempts: [],
+    savedItems: [],
+    chatSessions: [],
     createdAt: now,
     updatedAt: now,
+  };
+}
+
+function normalizeDailyCounters(data: StudentProfile): StudentProfile {
+  const today = getTodayDateString();
+  return {
+    ...data,
+    todayStudyDate: today,
+    todayStudyMinutes: data.todayStudyDate === today ? data.todayStudyMinutes || 0 : 0,
+    aiUsageDate: today,
+    aiMessagesToday: data.aiUsageDate === today ? data.aiMessagesToday || 0 : 0,
   };
 }
 
@@ -67,24 +91,13 @@ export async function getOrCreateStudentProfile(params: {
   parentalConsent?: ParentalConsentRecord;
 }): Promise<StudentProfile> {
   const db = getFirebaseDb();
-  if (!db) {
-    throw new Error("Database is not configured.");
-  }
+  if (!db) throw new Error("Database is not configured.");
 
   const ref = doc(db, "users", params.uid);
   const snap = await getDoc(ref);
 
   if (snap.exists()) {
-    const data = snap.data() as StudentProfile;
-    const today = getTodayDateString();
-    if (data.todayStudyDate !== today) {
-      return {
-        ...data,
-        todayStudyDate: today,
-        todayStudyMinutes: 0,
-      };
-    }
-    return data;
+    return normalizeDailyCounters(snap.data() as StudentProfile);
   }
 
   const initial = createInitialStudentProfile(params);
@@ -100,16 +113,7 @@ export async function fetchStudentProfile(uid: string): Promise<StudentProfile |
   const snap = await getDoc(ref);
   if (!snap.exists()) return null;
 
-  const data = snap.data() as StudentProfile;
-  const today = getTodayDateString();
-  if (data.todayStudyDate !== today) {
-    return {
-      ...data,
-      todayStudyDate: today,
-      todayStudyMinutes: 0,
-    };
-  }
-  return data;
+  return normalizeDailyCounters(snap.data() as StudentProfile);
 }
 
 export async function completeStudentOnboarding(params: {
@@ -181,15 +185,13 @@ export async function recordChapterStudy(params: {
   const snap = await getDoc(ref);
   if (!snap.exists()) return null;
 
-  const existing = snap.data() as StudentProfile;
+  const existing = normalizeDailyCounters(snap.data() as StudentProfile);
   const now = new Date().toISOString();
   const today = getTodayDateString();
-  const prevMinutes = existing.todayStudyDate === today ? existing.todayStudyMinutes || 0 : 0;
   const addedMinutes = params.minutesToAdd ?? 0;
 
   const prevRecord = existing.chapterProgress?.[params.chapterId];
-  const nextStatus =
-    prevRecord?.status === "completed" ? "completed" : params.status;
+  const nextStatus = prevRecord?.status === "completed" ? "completed" : params.status;
 
   const nextChapterRecord: ChapterProgressRecord = {
     chapterId: params.chapterId,
@@ -234,7 +236,7 @@ export async function recordChapterStudy(params: {
       updatedAt: now,
     },
     todayStudyDate: today,
-    todayStudyMinutes: prevMinutes + addedMinutes,
+    todayStudyMinutes: existing.todayStudyMinutes + addedMinutes,
     recentActivity: nextActivity,
     updatedAt: now,
   };
@@ -314,5 +316,182 @@ export async function cancelStudentSubscription(uid: string): Promise<void> {
     subscription,
     recentActivity: [activityItem, ...(existing?.recentActivity ?? [])].slice(0, 12),
     updatedAt: now,
+  });
+}
+
+export async function saveTeacherSessionTurn(params: {
+  uid: string;
+  session: ChatSessionRecord;
+  incrementAiUsage?: boolean;
+  memoryItem?: LearningMemoryItem;
+}): Promise<void> {
+  const db = getFirebaseDb();
+  if (!db) throw new Error("Database is not configured.");
+
+  const ref = doc(db, "users", params.uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return;
+
+  const existing = normalizeDailyCounters(snap.data() as StudentProfile);
+  const now = new Date().toISOString();
+  const today = getTodayDateString();
+
+  const otherSessions = (existing.chatSessions ?? []).filter(
+    (s) => s.id !== params.session.id
+  );
+  const nextSessions = [
+    { ...params.session, messages: params.session.messages.slice(-40), updatedAt: now },
+    ...otherSessions,
+  ].slice(0, 20);
+
+  const nextMemory = params.memoryItem
+    ? [
+        params.memoryItem,
+        ...(existing.learningMemory ?? []).filter(
+          (m) => m.chapterId !== params.memoryItem!.chapterId
+        ),
+      ].slice(0, 30)
+    : existing.learningMemory ?? [];
+
+  await updateDoc(ref, {
+    chatSessions: nextSessions,
+    learningMemory: nextMemory,
+    aiUsageDate: today,
+    aiMessagesToday:
+      (existing.aiMessagesToday ?? 0) + (params.incrementAiUsage ? 1 : 0),
+    updatedAt: now,
+  });
+}
+
+export async function deleteChatSession(uid: string, sessionId: string): Promise<void> {
+  const db = getFirebaseDb();
+  if (!db) throw new Error("Database is not configured.");
+
+  const ref = doc(db, "users", uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return;
+  const existing = snap.data() as StudentProfile;
+
+  await updateDoc(ref, {
+    chatSessions: (existing.chatSessions ?? []).filter((s) => s.id !== sessionId),
+    updatedAt: new Date().toISOString(),
+  });
+}
+
+export async function saveStudentItem(uid: string, item: SavedItemRecord): Promise<void> {
+  const db = getFirebaseDb();
+  if (!db) throw new Error("Database is not configured.");
+
+  const ref = doc(db, "users", uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return;
+  const existing = snap.data() as StudentProfile;
+
+  const nextItems = [item, ...(existing.savedItems ?? []).filter((i) => i.id !== item.id)].slice(
+    0,
+    50
+  );
+
+  await updateDoc(ref, {
+    savedItems: nextItems,
+    updatedAt: new Date().toISOString(),
+  });
+}
+
+export async function deleteSavedItem(uid: string, itemId: string): Promise<void> {
+  const db = getFirebaseDb();
+  if (!db) throw new Error("Database is not configured.");
+
+  const ref = doc(db, "users", uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return;
+  const existing = snap.data() as StudentProfile;
+
+  await updateDoc(ref, {
+    savedItems: (existing.savedItems ?? []).filter((i) => i.id !== itemId),
+    updatedAt: new Date().toISOString(),
+  });
+}
+
+export async function recordQuizAttemptAndWeaknesses(params: {
+  uid: string;
+  attempt: QuizAttemptRecord;
+  weaknesses: TopicWeaknessRecord[];
+}): Promise<void> {
+  const db = getFirebaseDb();
+  if (!db) throw new Error("Database is not configured.");
+
+  const ref = doc(db, "users", params.uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return;
+  const existing = snap.data() as StudentProfile;
+  const now = new Date().toISOString();
+
+  const activityItem: ActivityRecord = {
+    id: `quiz-${Date.now()}`,
+    type: "quiz_completed",
+    title: `${params.attempt.kind === "test" ? "Test" : "Practice"}: ${
+      params.attempt.chapterTitle
+    } (${params.attempt.correctCount}/${params.attempt.totalQuestions})`,
+    subjectId: params.attempt.subjectId,
+    chapterId: params.attempt.chapterId,
+    timestamp: now,
+  };
+
+  await updateDoc(ref, {
+    quizAttempts: [params.attempt, ...(existing.quizAttempts ?? [])].slice(0, 30),
+    weaknesses: params.weaknesses,
+    recentActivity: [activityItem, ...(existing.recentActivity ?? [])].slice(0, 12),
+    updatedAt: now,
+  });
+}
+
+export async function deleteWeaknessRecord(uid: string, weaknessId: string): Promise<void> {
+  const db = getFirebaseDb();
+  if (!db) throw new Error("Database is not configured.");
+
+  const ref = doc(db, "users", uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return;
+  const existing = snap.data() as StudentProfile;
+
+  await updateDoc(ref, {
+    weaknesses: (existing.weaknesses ?? []).filter((w) => w.id !== weaknessId),
+    updatedAt: new Date().toISOString(),
+  });
+}
+
+export async function saveStudentStudyPlan(
+  uid: string,
+  studyPlan: StoredStudyPlan
+): Promise<void> {
+  const db = getFirebaseDb();
+  if (!db) throw new Error("Database is not configured.");
+
+  const ref = doc(db, "users", uid);
+  await updateDoc(ref, {
+    studyPlan,
+    updatedAt: new Date().toISOString(),
+  });
+}
+
+export async function submitSupportOrFlagTicket(params: {
+  userId: string;
+  userEmail: string;
+  kind: "flagged_ai_response" | "support_request";
+  subject: string;
+  details: string;
+}): Promise<void> {
+  const db = getFirebaseDb();
+  if (!db) throw new Error("Database is not configured.");
+
+  await addDoc(collection(db, "support_tickets"), {
+    userId: params.userId,
+    userEmail: params.userEmail,
+    kind: params.kind,
+    subject: params.subject,
+    details: params.details,
+    status: "open",
+    createdAt: new Date().toISOString(),
   });
 }

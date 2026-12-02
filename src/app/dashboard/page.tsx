@@ -163,6 +163,34 @@ function DashboardContent() {
           </Card>
         </div>
 
+        {/* Quick Actions */}
+        <section aria-label="Quick actions" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <Link
+            href="/teacher"
+            className="rounded-[var(--radius-lg)] border border-[var(--color-primary)]/30 bg-[var(--color-primary-soft)] p-4 text-sm font-semibold text-[var(--color-primary)] transition-transform hover:-translate-y-0.5"
+          >
+            Ask AI Teacher
+          </Link>
+          <Link
+            href="/practice"
+            className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 text-sm font-semibold text-[var(--text-primary)] transition-transform hover:-translate-y-0.5 hover:border-[var(--color-primary)]/40"
+          >
+            Practice Questions
+          </Link>
+          <Link
+            href="/tests"
+            className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 text-sm font-semibold text-[var(--text-primary)] transition-transform hover:-translate-y-0.5 hover:border-[var(--color-primary)]/40"
+          >
+            Take a Test
+          </Link>
+          <Link
+            href="/subjects"
+            className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 text-sm font-semibold text-[var(--text-primary)] transition-transform hover:-translate-y-0.5 hover:border-[var(--color-primary)]/40"
+          >
+            Revise a Chapter
+          </Link>
+        </section>
+
         {/* My Subjects (Real Firestore Progress) */}
         <section>
           <div className="mb-4 flex items-center justify-between">

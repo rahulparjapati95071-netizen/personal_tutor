@@ -303,14 +303,20 @@ function ChapterWorkspaceContent() {
                   className="h-4 w-4 text-[var(--color-primary)]"
                   aria-hidden="true"
                 />
-                <span>Live AI Teacher (Coming in Phase 3)</span>
+                <span>Ask Your AI Personal Teacher</span>
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="space-y-3">
               <p className="text-sm text-[var(--text-secondary)]">
-                In Phase 3, you&apos;ll be able to ask interactive follow-up questions on{" "}
-                <strong>{chapter.title.en}</strong> powered by Gemini with full chapter context.
+                Ask interactive follow-up questions on <strong>{chapter.title.en}</strong> in
+                English, Hindi, or Hinglish—or switch to Step-by-Step or Revision Mode.
               </p>
+              <Link
+                href={`/teacher?chapter=${encodeURIComponent(chapter.id)}`}
+                className={buttonVariants({ variant: "primary", size: "sm" })}
+              >
+                Open AI Teacher for this Chapter
+              </Link>
             </CardContent>
           </Card>
         </div>

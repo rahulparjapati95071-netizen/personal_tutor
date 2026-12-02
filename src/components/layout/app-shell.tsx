@@ -4,9 +4,14 @@ import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Bookmark,
   BookOpen,
+  CalendarClock,
+  ClipboardCheck,
   CreditCard,
+  GraduationCap,
   Home,
+  LineChart,
   Loader2,
   LogOut,
   MessageSquareText,
@@ -94,16 +99,15 @@ function AppShellInner({ title, children }: AppShellProps) {
 
   const navItems = [
     { href: "/dashboard", label: "Dashboard", icon: Home },
+    { href: "/teacher", label: "AI Teacher", icon: MessageSquareText },
     { href: "/subjects", label: "My Subjects", icon: BookOpen },
+    { href: "/practice", label: "Practice", icon: ClipboardCheck },
+    { href: "/tests", label: "Tests", icon: GraduationCap },
+    { href: "/planner", label: "Study Planner", icon: CalendarClock },
+    { href: "/progress", label: "Progress", icon: LineChart },
+    { href: "/saved", label: "Saved Questions", icon: Bookmark },
     { href: "/billing", label: "Billing & Plans", icon: CreditCard },
     { href: "/settings", label: "Settings", icon: Settings },
-  ];
-
-  const upcomingItems = [
-    { label: "AI Teacher", phase: "Phase 3" },
-    { label: "Practice & Quizzes", phase: "Phase 4" },
-    { label: "Test Center", phase: "Phase 4" },
-    { label: "Study Planner", phase: "Phase 5" },
   ];
 
   return (
@@ -117,7 +121,7 @@ function AppShellInner({ title, children }: AppShellProps) {
           <BrandLogo />
         </Link>
 
-        <nav className="flex-1 space-y-1">
+        <nav className="flex-1 space-y-1 overflow-y-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active =
@@ -128,7 +132,7 @@ function AppShellInner({ title, children }: AppShellProps) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex min-h-[44px] items-center gap-3 rounded-[var(--radius-md)] px-3 text-sm font-medium transition-colors",
+                  "flex min-h-[42px] items-center gap-3 rounded-[var(--radius-md)] px-3 text-sm font-medium transition-colors",
                   active
                     ? "bg-[var(--color-primary-soft)] font-semibold text-[var(--color-primary)]"
                     : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
@@ -139,23 +143,6 @@ function AppShellInner({ title, children }: AppShellProps) {
               </Link>
             );
           })}
-
-          <div className="pt-4">
-            <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Upcoming Modules
-            </p>
-            {upcomingItems.map((item) => (
-              <div
-                key={item.label}
-                className="flex min-h-[38px] items-center justify-between rounded-[var(--radius-md)] px-3 text-xs font-medium text-[var(--text-muted)]"
-              >
-                <span>{item.label}</span>
-                <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px]">
-                  {item.phase}
-                </span>
-              </div>
-            ))}
-          </div>
         </nav>
 
         <div className="border-t border-[var(--border-default)] pt-4 space-y-2">
@@ -314,11 +301,24 @@ function AppShellInner({ title, children }: AppShellProps) {
           </Link>
 
           <Link
-            href="/subjects"
+            href="/teacher"
             className="flex flex-col items-center gap-0.5 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-3.5 py-1.5 text-[11px] font-semibold text-white"
           >
             <MessageSquareText className="h-4 w-4" aria-hidden="true" />
-            <span>Chapters</span>
+            <span>AI Teacher</span>
+          </Link>
+
+          <Link
+            href="/practice"
+            className={cn(
+              "flex flex-col items-center gap-0.5 px-3 py-1 text-[11px] font-medium",
+              pathname.startsWith("/practice")
+                ? "text-[var(--color-primary)] font-semibold"
+                : "text-[var(--text-muted)]"
+            )}
+          >
+            <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+            <span>Practice</span>
           </Link>
 
           <Link

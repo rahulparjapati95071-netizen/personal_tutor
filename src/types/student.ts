@@ -1,4 +1,6 @@
 import type { LanguageCode } from "@/config/brand";
+import type { LearningMemoryItem, TopicWeaknessRecord } from "@/lib/ai/learning-memory";
+import type { StudyPlanTask } from "@/lib/planner/study-planner";
 
 export type BoardOption = "CBSE" | "State Board" | "Other";
 export type ClassOption = "Class 9" | "Class 10";
@@ -45,7 +47,9 @@ export interface ActivityRecord {
     | "chapter_started"
     | "chapter_completed"
     | "onboarding_completed"
-    | "subscription_updated";
+    | "subscription_updated"
+    | "quiz_completed"
+    | "teacher_session";
   title: string;
   subjectId?: SubjectId;
   chapterId?: string;
@@ -61,6 +65,61 @@ export interface SubscriptionRecord {
   razorpayPaymentId?: string;
   startedAt: string;
   cancelledAt?: string;
+}
+
+export interface QuizAttemptRecord {
+  id: string;
+  kind: "practice" | "test";
+  classLevel: ClassOption;
+  subjectId: SubjectId;
+  chapterId?: string;
+  chapterTitle: string;
+  totalMarks: number;
+  maxMarks: number;
+  correctCount: number;
+  totalQuestions: number;
+  accuracyPct: number;
+  createdAt: string;
+}
+
+export interface SavedItemRecord {
+  id: string;
+  kind: "explanation" | "question" | "note";
+  subjectId: SubjectId;
+  chapterId?: string;
+  title: string;
+  content: string;
+  personalNote?: string;
+  createdAt: string;
+}
+
+export interface StoredChatMessage {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  mode?: string;
+  sourceChapter?: string;
+  helpful?: "up" | "down";
+  timestamp: string;
+}
+
+export interface ChatSessionRecord {
+  id: string;
+  classLevel: ClassOption;
+  subjectId: SubjectId;
+  chapterId: string;
+  chapterTitle: string;
+  messages: StoredChatMessage[];
+  updatedAt: string;
+}
+
+export interface StoredStudyPlan {
+  dailyMinutes: number;
+  examDate: string;
+  preferredSlot: "morning" | "afternoon" | "evening";
+  difficultTopics: string[];
+  tasks: StudyPlanTask[];
+  updatedAt: string;
 }
 
 export interface StudentProfile {
@@ -81,9 +140,17 @@ export interface StudentProfile {
     updatedAt: string;
   };
   todayStudyMinutes: number;
-  todayStudyDate: string; // YYYY-MM-DD
+  todayStudyDate: string;
+  aiUsageDate?: string;
+  aiMessagesToday?: number;
   chapterProgress: Record<string, ChapterProgressRecord>;
   recentActivity: ActivityRecord[];
+  weaknesses?: TopicWeaknessRecord[];
+  learningMemory?: LearningMemoryItem[];
+  quizAttempts?: QuizAttemptRecord[];
+  savedItems?: SavedItemRecord[];
+  chatSessions?: ChatSessionRecord[];
+  studyPlan?: StoredStudyPlan;
   createdAt: string;
   updatedAt: string;
 }
