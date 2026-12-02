@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.role == 'admin';
+    }
+
+    // Student Profile & Private Subcollections
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+
+      // A student can create their own profile but cannot assign themselves an admin role
+      allow create: if isOwner(userId)
+        && (!('role' in request.resource.data) || request.resource.data.role == 'student');
+
+      // A student can update their own profile fields without escalating role
+      allow update: if isOwner(userId)
+        && (!('role' in request.resource.data) || request.resource.data.role == resource.data.role);
+
+      allow delete: if isOwner(userId) || isAdmin();
+
+      // Private student records: chapter progress, sessions, quizzes, plans, saved items
+      match /{subcollection}/{docId} {
+        allow read, write: if isOwner(userId) || isAdmin();
+      }
+    }
+
+    // Public/Authenticated Curriculum Catalog (Admin-managed)
+    match /curriculum/{docId=**} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Support Tickets (student owns their ticket; admin manages all)
+    match /support_tickets/{ticketId} {
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    // Admin Audit Logs & System Settings
+    match /admin_audit_logs/{logId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /system_settings/{settingId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+  }
+}
