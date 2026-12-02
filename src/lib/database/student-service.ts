@@ -8,6 +8,7 @@ import type {
   StudentPreferences,
   StudentProfile,
   SubjectId,
+  SubscriptionRecord,
 } from "@/types/student";
 
 function getTodayDateString(): string {
@@ -43,6 +44,13 @@ export function createInitialStudentProfile(params: {
       consentGiven: false,
     },
     preferences: defaultStudentPreferences,
+    subscription: {
+      planId: "free",
+      billingCycle: "monthly",
+      status: "active",
+      sandboxMode: true,
+      startedAt: now,
+    },
     todayStudyMinutes: 0,
     todayStudyDate: getTodayDateString(),
     chapterProgress: {},
@@ -233,4 +241,78 @@ export async function recordChapterStudy(params: {
 
   await updateDoc(ref, patch);
   return { ...existing, ...patch };
+}
+
+export async function activateStudentSubscription(params: {
+  uid: string;
+  planId: "basic" | "pro" | "premium";
+  billingCycle: "monthly" | "annual";
+  sandboxMode: boolean;
+  orderId: string;
+  paymentId: string;
+}): Promise<void> {
+  const db = getFirebaseDb();
+  if (!db) throw new Error("Database is not configured.");
+
+  const ref = doc(db, "users", params.uid);
+  const snap = await getDoc(ref);
+  const existing = snap.exists() ? (snap.data() as StudentProfile) : null;
+  const now = new Date().toISOString();
+
+  const subscription: SubscriptionRecord = {
+    planId: params.planId,
+    billingCycle: params.billingCycle,
+    status: "active",
+    sandboxMode: params.sandboxMode,
+    razorpayOrderId: params.orderId,
+    razorpayPaymentId: params.paymentId,
+    startedAt: now,
+  };
+
+  const activityItem: ActivityRecord = {
+    id: `sub-${Date.now()}`,
+    type: "subscription_updated",
+    title: `Activated ${params.planId.toUpperCase()} plan (${params.billingCycle}${
+      params.sandboxMode ? " • Test Mode" : ""
+    })`,
+    timestamp: now,
+  };
+
+  await updateDoc(ref, {
+    subscription,
+    recentActivity: [activityItem, ...(existing?.recentActivity ?? [])].slice(0, 12),
+    updatedAt: now,
+  });
+}
+
+export async function cancelStudentSubscription(uid: string): Promise<void> {
+  const db = getFirebaseDb();
+  if (!db) throw new Error("Database is not configured.");
+
+  const ref = doc(db, "users", uid);
+  const snap = await getDoc(ref);
+  const existing = snap.exists() ? (snap.data() as StudentProfile) : null;
+  const now = new Date().toISOString();
+
+  const subscription: SubscriptionRecord = {
+    planId: "free",
+    billingCycle: "monthly",
+    status: "cancelled",
+    sandboxMode: existing?.subscription?.sandboxMode ?? true,
+    startedAt: now,
+    cancelledAt: now,
+  };
+
+  const activityItem: ActivityRecord = {
+    id: `sub-cancel-${Date.now()}`,
+    type: "subscription_updated",
+    title: "Switched back to Free plan (Subscription cancelled)",
+    timestamp: now,
+  };
+
+  await updateDoc(ref, {
+    subscription,
+    recentActivity: [activityItem, ...(existing?.recentActivity ?? [])].slice(0, 12),
+    updatedAt: now,
+  });
 }

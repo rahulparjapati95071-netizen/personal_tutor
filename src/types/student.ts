@@ -41,11 +41,26 @@ export interface ChapterProgressRecord {
 
 export interface ActivityRecord {
   id: string;
-  type: "chapter_started" | "chapter_completed" | "onboarding_completed";
+  type:
+    | "chapter_started"
+    | "chapter_completed"
+    | "onboarding_completed"
+    | "subscription_updated";
   title: string;
   subjectId?: SubjectId;
   chapterId?: string;
   timestamp: string;
+}
+
+export interface SubscriptionRecord {
+  planId: "free" | "basic" | "pro" | "premium";
+  billingCycle: "monthly" | "annual";
+  status: "active" | "cancelled";
+  sandboxMode: boolean;
+  razorpayOrderId?: string;
+  razorpayPaymentId?: string;
+  startedAt: string;
+  cancelledAt?: string;
 }
 
 export interface StudentProfile {
@@ -56,6 +71,7 @@ export interface StudentProfile {
   onboardingCompleted: boolean;
   parentalConsent: ParentalConsentRecord;
   preferences: StudentPreferences;
+  subscription?: SubscriptionRecord;
   lastStudied?: {
     classLevel: ClassOption;
     subjectId: SubjectId;

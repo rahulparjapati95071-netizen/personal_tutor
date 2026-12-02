@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen,
+  CreditCard,
   Home,
   Loader2,
   LogOut,
@@ -94,6 +95,7 @@ function AppShellInner({ title, children }: AppShellProps) {
   const navItems = [
     { href: "/dashboard", label: "Dashboard", icon: Home },
     { href: "/subjects", label: "My Subjects", icon: BookOpen },
+    { href: "/billing", label: "Billing & Plans", icon: CreditCard },
     { href: "/settings", label: "Settings", icon: Settings },
   ];
 
