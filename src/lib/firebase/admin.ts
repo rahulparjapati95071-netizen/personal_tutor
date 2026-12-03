@@ -70,3 +70,25 @@ export async function verifyAdminRequest(
     return { ok: false, status: 401, error: "Invalid or expired session token." };
   }
 }
+
+export async function verifyStudentRequest(
+  authHeader: string | null
+): Promise<
+  | { ok: true; uid: string; email: string }
+  | { ok: false; status: number; error: string }
+> {
+  const token = authHeader?.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+  if (!token) {
+    return { ok: false, status: 401, error: "Authentication token required." };
+  }
+  const app = getFirebaseAdminApp();
+  if (!app) {
+    return { ok: false, status: 503, error: "Admin SDK unavailable." };
+  }
+  try {
+    const decoded = await getAuth(app).verifyIdToken(token);
+    return { ok: true, uid: decoded.uid, email: decoded.email || "" };
+  } catch {
+    return { ok: false, status: 401, error: "Invalid or expired session token." };
+  }
+}

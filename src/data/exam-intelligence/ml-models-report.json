@@ -1,0 +1,466 @@
+{
+  "generatedAt": "2026-12-03T13:55:33.310651+00:00",
+  "datasetSize": 3711,
+  "cleanQuestionsUsed": 3442,
+  "excludedNoisyCount": 269,
+  "subjectsEvaluated": 3,
+  "activeProductionModelId": "frequency_baseline",
+  "selectionSummary": "Selected Historical Frequency Baseline (Precision@5=0.64, Precision@10=0.529, Brier=0.238) across 3 subjects with multi-year Main Board chronological folds. Models not beating the baseline or trained on <5 board years per subject are marked experimental.",
+  "models": [
+    {
+      "modelId": "frequency_baseline",
+      "displayName": "Historical Frequency Baseline",
+      "family": "baseline",
+      "precisionAt5": 0.64,
+      "precisionAt10": 0.529,
+      "recallAt5": 0.697,
+      "f1At5": 0.597,
+      "mrr": 1.0,
+      "brierScore": 0.238,
+      "calibrationError": 0.215,
+      "beatsBaseline": false,
+      "status": "production",
+      "folds": [
+        {
+          "testYear": 2025,
+          "trainYears": [
+            2024
+          ],
+          "trainCount": 259,
+          "testConceptCount": 1,
+          "baselinePrecisionAt5": 0.2,
+          "modelPrecisionAt5": 0.2,
+          "baselineRecallAt5": 1.0,
+          "modelRecallAt5": 1.0,
+          "modelF1At5": 0.333,
+          "brierScore": 0.244,
+          "calibrationError": 0.456,
+          "precisionAt10": 0.1,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2026,
+          "trainYears": [
+            2024,
+            2025
+          ],
+          "trainCount": 380,
+          "testConceptCount": 10,
+          "baselinePrecisionAt5": 0.8,
+          "modelPrecisionAt5": 0.8,
+          "baselineRecallAt5": 0.4,
+          "modelRecallAt5": 0.4,
+          "modelF1At5": 0.533,
+          "brierScore": 0.173,
+          "calibrationError": 0.07,
+          "precisionAt10": 0.6,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2026,
+          "trainYears": [
+            2025
+          ],
+          "trainCount": 163,
+          "testConceptCount": 6,
+          "baselinePrecisionAt5": 0.8,
+          "modelPrecisionAt5": 0.8,
+          "baselineRecallAt5": 0.667,
+          "modelRecallAt5": 0.667,
+          "modelF1At5": 0.727,
+          "brierScore": 0.168,
+          "calibrationError": 0.083,
+          "precisionAt10": 0.833,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2024,
+          "trainYears": [
+            2023
+          ],
+          "trainCount": 120,
+          "testConceptCount": 4,
+          "baselinePrecisionAt5": 0.6,
+          "modelPrecisionAt5": 0.6,
+          "baselineRecallAt5": 0.75,
+          "modelRecallAt5": 0.75,
+          "modelF1At5": 0.667,
+          "brierScore": 0.381,
+          "calibrationError": 0.372,
+          "precisionAt10": 0.444,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2026,
+          "trainYears": [
+            2023,
+            2024
+          ],
+          "trainCount": 213,
+          "testConceptCount": 6,
+          "baselinePrecisionAt5": 0.8,
+          "modelPrecisionAt5": 0.8,
+          "baselineRecallAt5": 0.667,
+          "modelRecallAt5": 0.667,
+          "modelF1At5": 0.727,
+          "brierScore": 0.225,
+          "calibrationError": 0.094,
+          "precisionAt10": 0.667,
+          "mrr": 1.0
+        }
+      ]
+    },
+    {
+      "modelId": "recency_logreg",
+      "displayName": "Recency-Weighted L2 Logistic Regression",
+      "family": "linear_ml",
+      "precisionAt5": 0.48,
+      "precisionAt10": 0.469,
+      "recallAt5": 0.603,
+      "f1At5": 0.481,
+      "mrr": 0.9,
+      "brierScore": 0.264,
+      "calibrationError": 0.215,
+      "beatsBaseline": false,
+      "status": "candidate",
+      "folds": [
+        {
+          "testYear": 2025,
+          "trainYears": [
+            2024
+          ],
+          "trainCount": 259,
+          "testConceptCount": 1,
+          "baselinePrecisionAt5": 0.2,
+          "modelPrecisionAt5": 0.2,
+          "baselineRecallAt5": 1.0,
+          "modelRecallAt5": 1.0,
+          "modelF1At5": 0.333,
+          "brierScore": 0.017,
+          "calibrationError": 0.068,
+          "precisionAt10": 0.1,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2026,
+          "trainYears": [
+            2024,
+            2025
+          ],
+          "trainCount": 380,
+          "testConceptCount": 10,
+          "baselinePrecisionAt5": 0.8,
+          "modelPrecisionAt5": 0.2,
+          "baselineRecallAt5": 0.4,
+          "modelRecallAt5": 0.1,
+          "modelF1At5": 0.133,
+          "brierScore": 0.313,
+          "calibrationError": 0.284,
+          "precisionAt10": 0.3,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2026,
+          "trainYears": [
+            2025
+          ],
+          "trainCount": 163,
+          "testConceptCount": 6,
+          "baselinePrecisionAt5": 0.8,
+          "modelPrecisionAt5": 0.8,
+          "baselineRecallAt5": 0.667,
+          "modelRecallAt5": 0.667,
+          "modelF1At5": 0.727,
+          "brierScore": 0.464,
+          "calibrationError": 0.445,
+          "precisionAt10": 0.833,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2024,
+          "trainYears": [
+            2023
+          ],
+          "trainCount": 120,
+          "testConceptCount": 4,
+          "baselinePrecisionAt5": 0.6,
+          "modelPrecisionAt5": 0.6,
+          "baselineRecallAt5": 0.75,
+          "modelRecallAt5": 0.75,
+          "modelF1At5": 0.667,
+          "brierScore": 0.2,
+          "calibrationError": 0.013,
+          "precisionAt10": 0.444,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2026,
+          "trainYears": [
+            2023,
+            2024
+          ],
+          "trainCount": 213,
+          "testConceptCount": 6,
+          "baselinePrecisionAt5": 0.8,
+          "modelPrecisionAt5": 0.6,
+          "baselineRecallAt5": 0.667,
+          "modelRecallAt5": 0.5,
+          "modelF1At5": 0.545,
+          "brierScore": 0.324,
+          "calibrationError": 0.266,
+          "precisionAt10": 0.667,
+          "mrr": 0.5
+        }
+      ]
+    },
+    {
+      "modelId": "gb_stump_ensemble",
+      "displayName": "Gradient Boosted Stump Ensemble",
+      "family": "tree_ensemble",
+      "precisionAt5": 0.52,
+      "precisionAt10": 0.509,
+      "recallAt5": 0.623,
+      "f1At5": 0.508,
+      "mrr": 1.0,
+      "brierScore": 0.277,
+      "calibrationError": 0.241,
+      "beatsBaseline": false,
+      "status": "candidate",
+      "folds": [
+        {
+          "testYear": 2025,
+          "trainYears": [
+            2024
+          ],
+          "trainCount": 259,
+          "testConceptCount": 1,
+          "baselinePrecisionAt5": 0.2,
+          "modelPrecisionAt5": 0.2,
+          "baselineRecallAt5": 1.0,
+          "modelRecallAt5": 1.0,
+          "modelF1At5": 0.333,
+          "brierScore": 0.017,
+          "calibrationError": 0.068,
+          "precisionAt10": 0.1,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2026,
+          "trainYears": [
+            2024,
+            2025
+          ],
+          "trainCount": 380,
+          "testConceptCount": 10,
+          "baselinePrecisionAt5": 0.8,
+          "modelPrecisionAt5": 0.4,
+          "baselineRecallAt5": 0.4,
+          "modelRecallAt5": 0.2,
+          "modelF1At5": 0.267,
+          "brierScore": 0.299,
+          "calibrationError": 0.293,
+          "precisionAt10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2026,
+          "trainYears": [
+            2025
+          ],
+          "trainCount": 163,
+          "testConceptCount": 6,
+          "baselinePrecisionAt5": 0.8,
+          "modelPrecisionAt5": 0.8,
+          "baselineRecallAt5": 0.667,
+          "modelRecallAt5": 0.667,
+          "modelF1At5": 0.727,
+          "brierScore": 0.464,
+          "calibrationError": 0.445,
+          "precisionAt10": 0.833,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2024,
+          "trainYears": [
+            2023
+          ],
+          "trainCount": 120,
+          "testConceptCount": 4,
+          "baselinePrecisionAt5": 0.6,
+          "modelPrecisionAt5": 0.6,
+          "baselineRecallAt5": 0.75,
+          "modelRecallAt5": 0.75,
+          "modelF1At5": 0.667,
+          "brierScore": 0.2,
+          "calibrationError": 0.013,
+          "precisionAt10": 0.444,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2026,
+          "trainYears": [
+            2023,
+            2024
+          ],
+          "trainCount": 213,
+          "testConceptCount": 6,
+          "baselinePrecisionAt5": 0.8,
+          "modelPrecisionAt5": 0.6,
+          "baselineRecallAt5": 0.667,
+          "modelRecallAt5": 0.5,
+          "modelF1At5": 0.545,
+          "brierScore": 0.403,
+          "calibrationError": 0.384,
+          "precisionAt10": 0.667,
+          "mrr": 1.0
+        }
+      ]
+    },
+    {
+      "modelId": "pytorch_neural_ranker",
+      "displayName": "PyTorch Neural Ranking MLP",
+      "family": "deep_neural",
+      "precisionAt5": 0.52,
+      "precisionAt10": 0.509,
+      "recallAt5": 0.623,
+      "f1At5": 0.508,
+      "mrr": 1.0,
+      "brierScore": 0.305,
+      "calibrationError": 0.24,
+      "beatsBaseline": false,
+      "status": "experimental",
+      "folds": [
+        {
+          "testYear": 2025,
+          "trainYears": [
+            2024
+          ],
+          "trainCount": 259,
+          "testConceptCount": 1,
+          "baselinePrecisionAt5": 0.2,
+          "modelPrecisionAt5": 0.2,
+          "baselineRecallAt5": 1.0,
+          "modelRecallAt5": 1.0,
+          "modelF1At5": 0.333,
+          "brierScore": 0.014,
+          "calibrationError": 0.073,
+          "precisionAt10": 0.1,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2026,
+          "trainYears": [
+            2024,
+            2025
+          ],
+          "trainCount": 380,
+          "testConceptCount": 10,
+          "baselinePrecisionAt5": 0.8,
+          "modelPrecisionAt5": 0.4,
+          "baselineRecallAt5": 0.4,
+          "modelRecallAt5": 0.2,
+          "modelF1At5": 0.267,
+          "brierScore": 0.312,
+          "calibrationError": 0.309,
+          "precisionAt10": 0.5,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2026,
+          "trainYears": [
+            2025
+          ],
+          "trainCount": 163,
+          "testConceptCount": 6,
+          "baselinePrecisionAt5": 0.8,
+          "modelPrecisionAt5": 0.8,
+          "baselineRecallAt5": 0.667,
+          "modelRecallAt5": 0.667,
+          "modelF1At5": 0.727,
+          "brierScore": 0.465,
+          "calibrationError": 0.395,
+          "precisionAt10": 0.833,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2024,
+          "trainYears": [
+            2023
+          ],
+          "trainCount": 120,
+          "testConceptCount": 4,
+          "baselinePrecisionAt5": 0.6,
+          "modelPrecisionAt5": 0.6,
+          "baselineRecallAt5": 0.75,
+          "modelRecallAt5": 0.75,
+          "modelF1At5": 0.667,
+          "brierScore": 0.205,
+          "calibrationError": 0.091,
+          "precisionAt10": 0.444,
+          "mrr": 1.0
+        },
+        {
+          "testYear": 2026,
+          "trainYears": [
+            2023,
+            2024
+          ],
+          "trainCount": 213,
+          "testConceptCount": 6,
+          "baselinePrecisionAt5": 0.8,
+          "modelPrecisionAt5": 0.6,
+          "baselineRecallAt5": 0.667,
+          "modelRecallAt5": 0.5,
+          "modelF1At5": 0.545,
+          "brierScore": 0.527,
+          "calibrationError": 0.334,
+          "precisionAt10": 0.667,
+          "mrr": 1.0
+        }
+      ]
+    }
+  ],
+  "subjectBreakdown": [
+    {
+      "subjectId": "c10-science",
+      "datasetSize": 680,
+      "boardYears": [
+        2024,
+        2025,
+        2026
+      ],
+      "bestModelId": "frequency_baseline",
+      "precisionAt5": 0.5,
+      "precisionAt10": 0.35,
+      "recallAt5": 0.7,
+      "brierScore": 0.208
+    },
+    {
+      "subjectId": "c12-chemistry",
+      "datasetSize": 286,
+      "boardYears": [
+        2025,
+        2026
+      ],
+      "bestModelId": "frequency_baseline",
+      "precisionAt5": 0.8,
+      "precisionAt10": 0.833,
+      "recallAt5": 0.667,
+      "brierScore": 0.168
+    },
+    {
+      "subjectId": "c12-physics",
+      "datasetSize": 329,
+      "boardYears": [
+        2023,
+        2024,
+        2026
+      ],
+      "bestModelId": "frequency_baseline",
+      "precisionAt5": 0.7,
+      "precisionAt10": 0.555,
+      "recallAt5": 0.709,
+      "brierScore": 0.303
+    }
+  ]
+}

@@ -103,6 +103,7 @@ function AppShellInner({ title, children }: AppShellProps) {
 
   const navItems = [
     { href: "/dashboard", label: "Dashboard", icon: Home },
+    { href: "/ncert-intelligence", label: "NCERT Intelligence", icon: BookOpen },
     { href: "/exam-intelligence", label: "CBSE Exam Intelligence", icon: FileSearch },
     { href: "/answer-evaluator", label: "AI Board Examiner", icon: FileCheck2 },
     { href: "/mistake-book", label: "Mistake Book", icon: BookX },
@@ -330,9 +331,22 @@ function AppShellInner({ title, children }: AppShellProps) {
           </Link>
 
           <Link
+            href="/ncert-intelligence"
+            className={cn(
+              "flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium",
+              pathname.startsWith("/ncert-intelligence")
+                ? "text-[var(--color-primary)] font-semibold"
+                : "text-[var(--text-muted)]"
+            )}
+          >
+            <BookOpen className="h-4 w-4" aria-hidden="true" />
+            <span>NCERT</span>
+          </Link>
+
+          <Link
             href="/exam-intelligence"
             className={cn(
-              "flex flex-col items-center gap-0.5 px-2.5 py-1 text-[11px] font-medium",
+              "flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium",
               pathname.startsWith("/exam-intelligence")
                 ? "text-[var(--color-primary)] font-semibold"
                 : "text-[var(--text-muted)]"

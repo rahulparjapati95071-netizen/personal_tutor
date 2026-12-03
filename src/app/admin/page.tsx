@@ -8,6 +8,7 @@ import { BrandLogo } from "@/components/ui/brand-logo";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { NcertAdminPanel } from "@/components/admin/NcertAdminPanel";
 
 interface AdminPayload {
   metrics: {
@@ -364,6 +365,9 @@ export default function AdminDashboardPage() {
                 </CardContent>
               </Card>
             </div>
+
+            {/* NCERT Intelligence Data Quality & ML Governance */}
+            <NcertAdminPanel />
 
             {/* Support & Flagged AI Responses */}
             <Card>

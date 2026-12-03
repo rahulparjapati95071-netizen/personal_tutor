@@ -75,3 +75,27 @@
   - [x] Enhanced `/admin` displaying Free vs Paid users, revenue (₹), failed payments, AI cost estimates, CBSE PYQ bank status, and reported AI evaluations queue
 - [x] **Phase 10 — Final Security, Performance & Production Deployment QA**
   - [x] Unit & integration tests across all phases (`npm test`), TypeScript checks, ESLint, and production `next build` verification
+
+---
+
+## NCERT Chapter Intelligence & AI/ML Board Exam Predictor (Phases 0–10)
+
+- [x] **Phase 0 — Existing App Audit**
+  - [x] Audited existing Next.js 16.4.6 / Firebase / Gemini / `pdfjs-dist` / `curriculum-2027.ts` / `questions.json` architecture and PYQ text cleanliness (3,442 clean vs 269 PUA/cover noise)
+- [x] **Phase 1 & 2 — NCERT Route, Curriculum & Authorised Document Registry**
+  - [x] Added `/ncert-intelligence` navigation link (`BookOpen`) and Dashboard entry point
+  - [x] Implemented `src/services/exam-intelligence/ingestion/ncert-document-registry.ts` with official `ncert.nic.in` links, Class 10/12 separation, and explicit Hindi availability notices
+- [x] **Phase 3 — Interactive NCERT Textbook Reader**
+  - [x] Built `NcertChapterReader` & `NcertLocalPdfReader` (PDF.js real text-layer coordinate extraction + structured open-syllabus reader with formulas, tables, diagrams, zoom, search, fullscreen & 10-category highlight filters)
+- [x] **Phase 4 & 5 — PYQ Hygiene & Paragraph-to-Question Intelligence**
+  - [x] Built `paragraph-pyq-mapper.ts`, `relationship-explainer.ts`, and `ParagraphIntelligencePanel` (marking scheme vs AI explanation distinction, Mistake Book, Save Question, AI Teacher & Report Mapping)
+- [x] **Phase 6 & 7 — Modular ML/DL Engine & Prediction Dashboard**
+  - [x] Created `src/services/exam-intelligence/` (`ingestion`, `extraction`, `preprocessing`, `embeddings`, `concept-mapping`, `feature-engineering`, `models`, `evaluation`, `prediction`, `explainability`, `monitoring`)
+  - [x] Ran chronological no-leakage backtesting (`train_ncert_ml_models.py`) across Frequency Baseline, L2 Logistic Regression, Gradient Boosted Stumps, and PyTorch Neural MLP (`ml-models-report.json`)
+  - [x] Built `/ncert-intelligence/predictor` with Recharts marks/format charts, topic priority ranking, and honestly labelled AI practice questions
+- [x] **Phase 8 — Bilingual English–Hindi Cross-Lingual Intelligence**
+  - [x] Added EN↔HI semantic concept bridge + multilingual embeddings discovering English PYQs from Hindi paragraphs (preserving original language)
+- [x] **Phase 9 — APIs, Firestore Rules & Admin Governance**
+  - [x] Added `/api/ncert/*`, `/api/pyq/questions/*`, `/api/intelligence/*`, and `/api/admin/ncert-intelligence` + `NcertAdminPanel` in `/admin` + extended `firestore.rules`
+- [x] **Phase 10 — QA Verification**
+  - [x] Vitest tests, TypeScript check, ESLint, and production `next build`

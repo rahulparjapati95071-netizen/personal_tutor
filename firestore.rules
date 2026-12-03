@@ -96,5 +96,27 @@ service cloud.firestore {
       allow read: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
       allow update, delete: if isAdmin();
     }
+
+    // NCERT Chapter Intelligence (Admin-managed documents, mappings & ML models; student mapping reports)
+    match /ncert_documents/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /ncert_paragraph_mappings/{mappingId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /ncert_mapping_reports/{reportId} {
+      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
+      allow read: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    match /ml_model_registry/{modelId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
   }
 }
