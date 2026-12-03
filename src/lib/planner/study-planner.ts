@@ -17,6 +17,7 @@ export interface StudyPlanInput {
   subjects: SubjectId[];
   difficultTopics: string[];
   preferredSlot: "morning" | "afternoon" | "evening";
+  pendingRevisionCount?: number;
 }
 
 const slotStartMap = {
@@ -111,4 +112,32 @@ export function generateRealisticStudyPlan(input: StudyPlanInput): StudyPlanTask
   }
 
   return tasks;
+}
+
+/**
+ * Automatically adjusts a student's plan when tasks were missed or weak topics grew,
+ * folding unfinished high-priority tasks into realistic upcoming daily slots without overload.
+ */
+export function rebalanceStudyPlanForMissedTasks(params: {
+  existingTasks: StudyPlanTask[];
+  input: StudyPlanInput;
+}): StudyPlanTask[] {
+  const missed = params.existingTasks.filter(
+    (t) => !t.completed && t.taskType !== "rest"
+  );
+  const completed = params.existingTasks.filter((t) => t.completed);
+  const priorityTopics = Array.from(
+    new Set([
+      ...missed.slice(0, 3).map((m) => m.title.replace(/^Focus session:\s*/i, "")),
+      ...params.input.difficultTopics,
+    ])
+  ).slice(0, 6);
+
+  const fresh = generateRealisticStudyPlan({
+    ...params.input,
+    difficultTopics: priorityTopics,
+  });
+
+  // Preserve up to 2 completed tasks from this week for continuity, capped cleanly
+  return [...completed.slice(0, 2), ...fresh];
 }

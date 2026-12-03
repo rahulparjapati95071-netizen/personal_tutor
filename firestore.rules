@@ -39,6 +39,26 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // CBSE Exam Intelligence (Admin-managed official catalog, questions, predictions, ingestion jobs)
+    match /exam_intelligence_resources/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /exam_intelligence_questions/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /exam_intelligence_predictions/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /exam_intelligence_jobs/{docId} {
+      allow read, write: if isAdmin();
+    }
+
     // Support Tickets (student owns their ticket; admin manages all)
     match /support_tickets/{ticketId} {
       allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
@@ -54,6 +74,27 @@ service cloud.firestore {
     match /system_settings/{settingId} {
       allow read: if isSignedIn();
       allow write: if isAdmin();
+    }
+
+    // Payments, Usage Ledger, AI Request Logs & Reported Evaluations (strict isolation)
+    match /payments/{paymentId} {
+      allow read: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    match /usage_ledger/{entryId} {
+      allow read: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    match /ai_request_logs/{logId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /reported_evaluations/{reportId} {
+      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
+      allow read: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
     }
   }
 }

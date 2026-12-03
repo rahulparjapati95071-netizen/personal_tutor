@@ -8,6 +8,7 @@ import { useLanguage } from "@/components/providers/language-provider";
 import { getSubjectsForClass } from "@/content/curriculum";
 import type { GeneratedQuestion, QuizDifficulty, QuizQuestionType } from "@/lib/ai/quiz-generator";
 import { QuizRunner } from "@/components/quiz/quiz-runner";
+import { MockExamSimulator } from "@/components/tests/MockExamSimulator";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { ClassOption, SubjectId } from "@/types/student";
@@ -16,8 +17,9 @@ function TestsContent() {
   const { user, profile } = useAuth();
   const { language } = useLanguage();
 
+  const [modeTab, setModeTab] = useState<"chapter_quiz" | "board_mock">("board_mock");
   const [classLevel, setClassLevel] = useState<ClassOption>(
-    profile?.preferences.classLevel ?? "Class 10"
+    profile?.preferences.classLevel === "Class 9" ? "Class 9" : "Class 10"
   );
   const subjects = useMemo(() => getSubjectsForClass(classLevel), [classLevel]);
   const [subjectId, setSubjectId] = useState<SubjectId>(
@@ -105,6 +107,37 @@ function TestsContent() {
 
   return (
     <div className="space-y-6">
+      <div className="mx-auto flex max-w-2xl rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-1">
+        <button
+          type="button"
+          onClick={() => setModeTab("board_mock")}
+          className={`flex-1 min-h-[40px] rounded-[var(--radius-sm)] text-sm font-medium cursor-pointer ${
+            modeTab === "board_mock"
+              ? "bg-[var(--color-primary)] text-white"
+              : "text-[var(--text-secondary)]"
+          }`}
+        >
+          Board Mock Simulator (Class 10 &amp; 12 PYQs)
+        </button>
+        <button
+          type="button"
+          onClick={() => setModeTab("chapter_quiz")}
+          className={`flex-1 min-h-[40px] rounded-[var(--radius-sm)] text-sm font-medium cursor-pointer ${
+            modeTab === "chapter_quiz"
+              ? "bg-[var(--color-primary)] text-white"
+              : "text-[var(--text-secondary)]"
+          }`}
+        >
+          Quick Chapter AI Quiz
+        </button>
+      </div>
+
+      {modeTab === "board_mock" ? (
+        <MockExamSimulator
+          uid={user.uid}
+          defaultClass={profile.preferences.classLevel === "Class 12" ? "Class 12" : "Class 10"}
+        />
+      ) : (
       <Card className="mx-auto max-w-2xl">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-xl">
@@ -280,6 +313,7 @@ function TestsContent() {
           </form>
         </CardContent>
       </Card>
+      )}
     </div>
   );
 }

@@ -12,8 +12,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 interface AdminPayload {
   metrics: {
     registeredStudents: number;
+    freeUsers?: number;
     activePaidSubscriptions: number;
+    totalRevenueInr?: number;
+    failedPayments?: number;
     aiMessagesToday: number;
+    estimatedAiCostInr?: number;
+    aiRequestsLogged?: number;
     totalQuizAttempts: number;
     openTickets: number;
   };
@@ -35,6 +40,14 @@ interface AdminPayload {
     userEmail?: string;
     createdAt?: string;
   }>;
+  reportedEvaluations?: Array<{
+    id: string;
+    evaluationId?: string;
+    questionText?: string;
+    reason?: string;
+    status?: string;
+    createdAt?: string;
+  }>;
   auditLogs: Array<{
     id: string;
     actorEmail?: string;
@@ -47,6 +60,11 @@ interface AdminPayload {
     subjectsCount: number;
     chaptersCount: number;
   };
+  questionBank?: {
+    totalResources: number;
+    totalQuestions: number;
+    flaggedForReview: number;
+  };
 }
 
 export default function AdminDashboardPage() {
@@ -56,8 +74,10 @@ export default function AdminDashboardPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [data, setData] = useState<AdminPayload | null>(null);
 
-  const [planId, setPlanId] = useState<"free" | "basic" | "pro" | "premium">("pro");
-  const [monthlyInr, setMonthlyInr] = useState(399);
+  const [planId, setPlanId] = useState<
+    "free" | "student_plus" | "board_exam_pass" | "annual_student" | "basic" | "pro" | "premium"
+  >("board_exam_pass");
+  const [monthlyInr, setMonthlyInr] = useState(299);
   const [dailyMessages, setDailyMessages] = useState(180);
   const [actionMsg, setActionMsg] = useState<string | null>(null);
 
@@ -249,12 +269,15 @@ export default function AdminDashboardPage() {
             )}
 
             {/* Metrics */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 { label: "Registered Students", val: data.metrics.registeredStudents },
-                { label: "Paid Subscriptions", val: data.metrics.activePaidSubscriptions },
+                { label: "Free Users", val: data.metrics.freeUsers ?? 0 },
+                { label: "Paid Users", val: data.metrics.activePaidSubscriptions },
+                { label: "Revenue (₹)", val: `₹${data.metrics.totalRevenueInr ?? 0}` },
+                { label: "Failed Payments", val: data.metrics.failedPayments ?? 0 },
                 { label: "AI Messages Today", val: data.metrics.aiMessagesToday },
-                { label: "Quiz Attempts", val: data.metrics.totalQuizAttempts },
+                { label: "AI Cost Est. (₹)", val: `₹${data.metrics.estimatedAiCostInr ?? 0}` },
                 { label: "Open Tickets / Flags", val: data.metrics.openTickets },
               ].map((m) => (
                 <Card key={m.label}>
@@ -286,10 +309,13 @@ export default function AdminDashboardPage() {
                         aria-label="Plan tier"
                         className="h-10 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-main)] px-2 text-sm"
                       >
-                        <option value="free">Free</option>
-                        <option value="basic">Basic</option>
-                        <option value="pro">Pro</option>
-                        <option value="premium">Premium</option>
+                        <option value="free">Free (₹0)</option>
+                        <option value="student_plus">Student Plus (₹99)</option>
+                        <option value="board_exam_pass">Board Exam Pass (₹299)</option>
+                        <option value="annual_student">Annual Student (₹699)</option>
+                        <option value="basic">Legacy Basic</option>
+                        <option value="pro">Legacy Pro</option>
+                        <option value="premium">Legacy Premium</option>
                       </select>
                       <input
                         type="number"
@@ -328,6 +354,13 @@ export default function AdminDashboardPage() {
                     Configured Subjects: <strong>{data.curriculum.subjectsCount}</strong> • Chapters:{" "}
                     <strong>{data.curriculum.chaptersCount}</strong>
                   </p>
+                  {data.questionBank && (
+                    <p>
+                      CBSE PYQ Bank: <strong>{data.questionBank.totalQuestions}</strong> extracted Qs
+                      across <strong>{data.questionBank.totalResources}</strong> official docs (
+                      {data.questionBank.flaggedForReview} flagged for OCR review)
+                    </p>
+                  )}
                 </CardContent>
               </Card>
             </div>

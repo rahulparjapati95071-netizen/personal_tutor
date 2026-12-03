@@ -1,0 +1,936 @@
+[
+  {
+    "classLevel": "Class 10",
+    "subjectId": "c10-math-standard",
+    "subjectName": "Mathematics Standard",
+    "totalDocuments": 64,
+    "verifiedOfficialCount": 63,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "secondBoardYears": [
+      2026
+    ],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 27,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 10",
+    "subjectId": "c10-math-basic",
+    "subjectName": "Mathematics Basic",
+    "totalDocuments": 14,
+    "verifiedOfficialCount": 14,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "compartmentYears": [
+      2022,
+      2024
+    ],
+    "secondBoardYears": [
+      2026
+    ],
+    "sqpYears": [],
+    "markingSchemeCount": 7,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025] and SQPs for none discovered. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 10",
+    "subjectId": "c10-science",
+    "subjectName": "Science",
+    "totalDocuments": 92,
+    "verifiedOfficialCount": 91,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "secondBoardYears": [
+      2026
+    ],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 39,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 10",
+    "subjectId": "c10-social-science",
+    "subjectName": "Social Science",
+    "totalDocuments": 41,
+    "verifiedOfficialCount": 41,
+    "mainBoardYears": [
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "secondBoardYears": [
+      2026
+    ],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 20,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 10",
+    "subjectId": "c10-english-ll",
+    "subjectName": "English Language & Literature",
+    "totalDocuments": 19,
+    "verifiedOfficialCount": 19,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "secondBoardYears": [
+      2026
+    ],
+    "sqpYears": [],
+    "markingSchemeCount": 7,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for none discovered. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 10",
+    "subjectId": "c10-english-comm",
+    "subjectName": "English Communicative",
+    "totalDocuments": 18,
+    "verifiedOfficialCount": 18,
+    "mainBoardYears": [
+      2024,
+      2026
+    ],
+    "compartmentYears": [
+      2024,
+      2025
+    ],
+    "secondBoardYears": [
+      2026
+    ],
+    "sqpYears": [
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 8,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2024, 2026] and SQPs for [2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 10",
+    "subjectId": "c10-hindi-a",
+    "subjectName": "Hindi Course A",
+    "totalDocuments": 36,
+    "verifiedOfficialCount": 35,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "secondBoardYears": [
+      2026
+    ],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 17,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 10",
+    "subjectId": "c10-hindi-b",
+    "subjectName": "Hindi Course B",
+    "totalDocuments": 33,
+    "verifiedOfficialCount": 33,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "secondBoardYears": [
+      2026
+    ],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 14,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 10",
+    "subjectId": "c10-it",
+    "subjectName": "Information Technology",
+    "totalDocuments": 16,
+    "verifiedOfficialCount": 16,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2025
+    ],
+    "secondBoardYears": [
+      2026
+    ],
+    "sqpYears": [],
+    "markingSchemeCount": 7,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for none discovered. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 10",
+    "subjectId": "c10-ai",
+    "subjectName": "Artificial Intelligence",
+    "totalDocuments": 11,
+    "verifiedOfficialCount": 11,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2025
+    ],
+    "secondBoardYears": [
+      2026
+    ],
+    "sqpYears": [],
+    "markingSchemeCount": 4,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for none discovered. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-physics",
+    "subjectName": "Physics",
+    "totalDocuments": 38,
+    "verifiedOfficialCount": 36,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 19,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-chemistry",
+    "subjectName": "Chemistry",
+    "totalDocuments": 39,
+    "verifiedOfficialCount": 39,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 19,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-biology",
+    "subjectName": "Biology",
+    "totalDocuments": 38,
+    "verifiedOfficialCount": 38,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 19,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-math",
+    "subjectName": "Mathematics",
+    "totalDocuments": 40,
+    "verifiedOfficialCount": 40,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 19,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-applied-math",
+    "subjectName": "Applied Mathematics",
+    "totalDocuments": 32,
+    "verifiedOfficialCount": 32,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 15,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-accountancy",
+    "subjectName": "Accountancy",
+    "totalDocuments": 37,
+    "verifiedOfficialCount": 37,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 18,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-business-studies",
+    "subjectName": "Business Studies",
+    "totalDocuments": 33,
+    "verifiedOfficialCount": 33,
+    "mainBoardYears": [
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 15,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-economics",
+    "subjectName": "Economics",
+    "totalDocuments": 35,
+    "verifiedOfficialCount": 35,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 16,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-history",
+    "subjectName": "History",
+    "totalDocuments": 41,
+    "verifiedOfficialCount": 41,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 20,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-geography",
+    "subjectName": "Geography",
+    "totalDocuments": 37,
+    "verifiedOfficialCount": 37,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 18,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-polsci",
+    "subjectName": "Political Science",
+    "totalDocuments": 21,
+    "verifiedOfficialCount": 21,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [],
+    "markingSchemeCount": 10,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for none discovered. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-sociology",
+    "subjectName": "Sociology",
+    "totalDocuments": 37,
+    "verifiedOfficialCount": 37,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 17,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-psychology",
+    "subjectName": "Psychology",
+    "totalDocuments": 35,
+    "verifiedOfficialCount": 35,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 17,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-english-core",
+    "subjectName": "English Core",
+    "totalDocuments": 34,
+    "verifiedOfficialCount": 34,
+    "mainBoardYears": [
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 16,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-english-elective",
+    "subjectName": "English Elective",
+    "totalDocuments": 30,
+    "verifiedOfficialCount": 30,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 13,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-hindi-core",
+    "subjectName": "Hindi Core",
+    "totalDocuments": 32,
+    "verifiedOfficialCount": 32,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 14,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-hindi-elective",
+    "subjectName": "Hindi Elective",
+    "totalDocuments": 35,
+    "verifiedOfficialCount": 35,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 17,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-cs",
+    "subjectName": "Computer Science",
+    "totalDocuments": 35,
+    "verifiedOfficialCount": 35,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 16,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  },
+  {
+    "classLevel": "Class 12",
+    "subjectId": "c12-ip",
+    "subjectName": "Informatics Practices",
+    "totalDocuments": 32,
+    "verifiedOfficialCount": 32,
+    "mainBoardYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "compartmentYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "secondBoardYears": [],
+    "sqpYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "markingSchemeCount": 13,
+    "targetWindowNote": "Target CBSE Board window: February 2027 (official 2027 date sheet pending publication).",
+    "missingYearsNote": "Official CBSE public archive currently provides Main Board papers for [2022, 2023, 2024, 2025, 2026] and SQPs for [2021, 2022, 2023, 2024, 2025, 2026, 2027]. Board papers prior to 2022 are not published on cbse.gov.in and are recorded as unavailable rather than fabricated."
+  }
+]

@@ -1,16 +1,30 @@
 import crypto from "node:crypto";
 import Razorpay from "razorpay";
-import { pricingPlans, type PricingPlan } from "@/config/pricing";
+import {
+  cbseLaunchPlans,
+  pricingPlans,
+  type CbseLaunchPlan,
+  type PricingPlan,
+} from "@/config/pricing";
 
-export type PaidPlanId = "basic" | "pro" | "premium";
-export type BillingCycle = "monthly" | "annual";
+export type PaidPlanId =
+  | "student_plus"
+  | "board_exam_pass"
+  | "annual_student"
+  | "basic"
+  | "pro"
+  | "premium";
+
+export type BillingCycle = "monthly" | "annual" | "seasonal_90d" | "forever";
 
 export function getRazorpayCredentials() {
   const keyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "";
   const keySecret = process.env.RAZORPAY_KEY_SECRET || "";
+  const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || keySecret;
   return {
     keyId,
     keySecret,
+    webhookSecret,
     configured: Boolean(keyId && keySecret),
     sandboxMode: keyId.startsWith("rzp_test_"),
   };
@@ -25,8 +39,13 @@ export function createRazorpayClient(): Razorpay | null {
   });
 }
 
-export function getPaidPlanConfig(planId: PaidPlanId): PricingPlan | undefined {
-  return pricingPlans.find((p) => p.id === planId);
+export function getPaidPlanConfig(
+  planId: PaidPlanId
+): PricingPlan | CbseLaunchPlan | undefined {
+  return (
+    cbseLaunchPlans.find((p) => p.id === planId) ??
+    pricingPlans.find((p) => p.id === planId)
+  );
 }
 
 /**
@@ -36,11 +55,24 @@ export function getPlanAmountPaise(
   planId: PaidPlanId,
   billingCycle: BillingCycle
 ): number | null {
-  const plan = getPaidPlanConfig(planId);
-  if (!plan) return null;
-  const inr = billingCycle === "annual" ? plan.annualInr : plan.monthlyInr;
+  const launch = cbseLaunchPlans.find((p) => p.id === planId);
+  if (launch) {
+    return launch.priceInr > 0 ? launch.priceInr * 100 : null;
+  }
+  const legacy = pricingPlans.find((p) => p.id === planId);
+  if (!legacy) return null;
+  const inr = billingCycle === "annual" ? legacy.annualInr : legacy.monthlyInr;
   if (inr <= 0) return null;
   return inr * 100;
+}
+
+export function getPlanDurationDays(
+  planId: PaidPlanId,
+  billingCycle: BillingCycle
+): number {
+  const launch = cbseLaunchPlans.find((p) => p.id === planId);
+  if (launch?.durationDays) return launch.durationDays;
+  return billingCycle === "annual" ? 365 : 30;
 }
 
 /**
@@ -60,6 +92,29 @@ export function verifyRazorpaySignature(params: {
     .update(`${params.orderId}|${params.paymentId}`)
     .digest("hex");
 
+  const expectedBuf = Buffer.from(expected, "utf8");
+  const actualBuf = Buffer.from(params.signature, "utf8");
+  if (expectedBuf.length !== actualBuf.length) {
+    return false;
+  }
+  return crypto.timingSafeEqual(expectedBuf, actualBuf);
+}
+
+/**
+ * Verifies Razorpay webhook HMAC-SHA256 signature against the raw JSON body.
+ */
+export function verifyRazorpayWebhookSignature(params: {
+  rawBody: string;
+  signature: string;
+  webhookSecret: string;
+}): boolean {
+  if (!params.rawBody || !params.signature || !params.webhookSecret) {
+    return false;
+  }
+  const expected = crypto
+    .createHmac("sha256", params.webhookSecret)
+    .update(params.rawBody)
+    .digest("hex");
   const expectedBuf = Buffer.from(expected, "utf8");
   const actualBuf = Buffer.from(params.signature, "utf8");
   if (expectedBuf.length !== actualBuf.length) {

@@ -11,7 +11,7 @@ const chatRequestSchema = z.object({
   planId: z.enum(["free", "basic", "pro", "premium"]).optional(),
   usedToday: z.number().int().min(0).optional(),
   board: z.enum(["CBSE", "State Board", "Other"]),
-  classLevel: z.enum(["Class 9", "Class 10"]),
+  classLevel: z.enum(["Class 9", "Class 10", "Class 12"]),
   language: z.enum(["en", "hi", "hinglish"]),
   subjectId: z.enum(["math", "science", "social-science", "english", "hindi"]),
   chapterId: z.string().optional(),

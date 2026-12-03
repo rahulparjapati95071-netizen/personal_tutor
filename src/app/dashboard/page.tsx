@@ -1,34 +1,66 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
+  CalendarClock,
   Clock,
   Compass,
   FileCheck2,
+  FileSearch,
+  Gauge,
+  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { useAuth } from "@/components/providers/auth-provider";
 import { useLanguage } from "@/components/providers/language-provider";
 import { getChapterById, getSubjectsForClass } from "@/content/curriculum";
+import { computeExamReadiness } from "@/lib/analytics/readiness";
+import { canSendTeacherMessage, type PlanTier } from "@/lib/ai/usage-manager";
+import { listStudentExamAttempts } from "@/lib/exam-intelligence/exam-storage";
+import type { ExamPracticeAttemptRecord } from "@/lib/exam-intelligence/types";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 function DashboardContent() {
-  const { profile } = useAuth();
+  const { user, profile } = useAuth();
   const { language } = useLanguage();
+  const [examAttempts, setExamAttempts] = useState<ExamPracticeAttemptRecord[]>([]);
+
+  useEffect(() => {
+    if (!user?.uid) return;
+    let cancelled = false;
+    listStudentExamAttempts(user.uid).then((rows) => {
+      if (!cancelled) setExamAttempts(rows);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.uid]);
 
   if (!profile) return null;
 
-  const classSubjects = getSubjectsForClass(profile.preferences.classLevel);
+  const classSubjects = getSubjectsForClass(
+    profile.preferences.classLevel === "Class 12" ? "Class 10" : profile.preferences.classLevel
+  );
   const studentSubjects = classSubjects.filter((s) =>
     profile.preferences.subjects.includes(s.id)
   );
   const displayedSubjects = studentSubjects.length > 0 ? studentSubjects : classSubjects;
+
+  const readiness = computeExamReadiness(profile, examAttempts);
+  const planId = (profile.subscription?.planId ?? "free") as PlanTier;
+  const aiQuota = canSendTeacherMessage({
+    planId,
+    usedToday: profile.aiMessagesToday ?? 0,
+  });
+  const pendingPlanTasks = (profile.studyPlan?.tasks ?? []).filter(
+    (t) => !t.completed && t.taskType !== "rest"
+  );
 
   const plannedMinutes = profile.preferences.dailyGoalMinutes || 45;
   const completedMinutes = profile.todayStudyMinutes || 0;
@@ -59,14 +91,23 @@ function DashboardContent() {
         <section className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-xs)]">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <Badge variant="primary" className="mb-2">
-                {profile.preferences.board} • {profile.preferences.classLevel}
-              </Badge>
+              <div className="mb-2 flex flex-wrap items-center gap-2">
+                <Badge variant="primary">
+                  {profile.preferences.board} • {profile.preferences.classLevel}
+                </Badge>
+                <Badge variant="default">
+                  Session {profile.preferences.academicSession || "2026-27"}
+                </Badge>
+                <Badge variant="default">
+                  <CalendarClock className="h-3 w-3" aria-hidden="true" />
+                  <span>{readiness.boardCountdown.label}</span>
+                </Badge>
+              </div>
               <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
                 {profile.name ? `Welcome back, ${profile.name}!` : "Welcome back!"}
               </h2>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                Take one calm step at a time—consistent clarity beats rushing.
+                Learn → Practise → Evaluate → Revise: consistent clarity beats cramming.
               </p>
             </div>
             {recommendedSubject && recommendedChapter && (
@@ -80,6 +121,116 @@ function DashboardContent() {
             )}
           </div>
         </section>
+
+        {/* Evidence-Based Exam Readiness + Subscription & Study Queue */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <Card className="lg:col-span-2">
+            <CardHeader className="pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <Gauge className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
+                  <span>Exam Readiness Score</span>
+                </CardTitle>
+                <Badge variant={readiness.score !== null && readiness.score >= 70 ? "success" : "primary"}>
+                  {readiness.score !== null ? `${readiness.score}/100 • ${readiness.statusLabel}` : readiness.statusLabel}
+                </Badge>
+              </div>
+              <CardDescription className="text-xs">{readiness.methodology}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="rounded-[var(--radius-md)] bg-[var(--bg-subtle)] p-3">
+                  <p className="text-[11px] text-[var(--text-muted)]">Syllabus Coverage</p>
+                  <p className="text-lg font-bold text-[var(--text-primary)]">
+                    {readiness.breakdown.syllabusCoveragePct}%
+                  </p>
+                </div>
+                <div className="rounded-[var(--radius-md)] bg-[var(--bg-subtle)] p-3">
+                  <p className="text-[11px] text-[var(--text-muted)]">Test Accuracy</p>
+                  <p className="text-lg font-bold text-[var(--text-primary)]">
+                    {readiness.breakdown.testAccuracyPct !== null
+                      ? `${readiness.breakdown.testAccuracyPct}%`
+                      : "No tests yet"}
+                  </p>
+                </div>
+                <div className="rounded-[var(--radius-md)] bg-[var(--bg-subtle)] p-3">
+                  <p className="text-[11px] text-[var(--text-muted)]">Plan / Revision</p>
+                  <p className="text-lg font-bold text-[var(--text-primary)]">
+                    {readiness.breakdown.revisionCompletionPct}%
+                  </p>
+                </div>
+                <div className="rounded-[var(--radius-md)] bg-[var(--bg-subtle)] p-3">
+                  <p className="text-[11px] text-[var(--text-muted)]">Consistency</p>
+                  <p className="text-lg font-bold text-[var(--text-primary)]">
+                    {readiness.breakdown.consistencyPct}%
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2 text-xs">
+                <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] p-3">
+                  <p className="font-semibold text-[var(--color-success)]">Strong Chapters</p>
+                  <p className="mt-1 text-[var(--text-secondary)]">
+                    {readiness.strongChapters.length > 0
+                      ? readiness.strongChapters.join(", ")
+                      : "Complete your first chapter to track strengths."}
+                  </p>
+                </div>
+                <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] p-3">
+                  <p className="font-semibold text-[var(--color-warning)]">Needs Revision</p>
+                  <p className="mt-1 text-[var(--text-secondary)]">
+                    {readiness.weakChapters.length > 0
+                      ? readiness.weakChapters.join(", ")
+                      : "No recurring weak topics flagged yet."}
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-[11px] text-[var(--text-muted)]">
+                {readiness.disclaimer} Updated:{" "}
+                {readiness.dataFreshness.slice(0, 10)}.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <ShieldCheck className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
+                <span>Plan &amp; Study Queue</span>
+              </CardTitle>
+              <CardDescription className="text-xs capitalize">
+                Current tier: <strong>{planId}</strong>
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3 text-xs">
+              <div className="rounded-[var(--radius-md)] bg-[var(--bg-subtle)] p-3">
+                <p className="text-[var(--text-muted)]">Remaining AI Tutor messages today</p>
+                <p className="mt-0.5 text-lg font-bold text-[var(--text-primary)]">
+                  {aiQuota.remaining} / {aiQuota.limit}
+                </p>
+              </div>
+              <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] p-3">
+                <p className="font-semibold text-[var(--text-primary)]">
+                  Pending Study Tasks: {pendingPlanTasks.length}
+                </p>
+                <p className="mt-0.5 text-[var(--text-secondary)]">
+                  {pendingPlanTasks[0]
+                    ? `Next: ${pendingPlanTasks[0].title}`
+                    : "Generate a realistic weekly timetable in Study Planner."}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/planner" className={buttonVariants({ variant: "outline", size: "sm" })}>
+                  Study Planner
+                </Link>
+                <Link href="/billing" className={buttonVariants({ variant: "ghost", size: "sm" })}>
+                  Manage Plan
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
 
         {/* Continue Learning + Today's Study Goal */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -164,10 +315,17 @@ function DashboardContent() {
         </div>
 
         {/* Quick Actions */}
-        <section aria-label="Quick actions" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <section aria-label="Quick actions" className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+          <Link
+            href="/exam-intelligence"
+            className="flex items-center gap-2 rounded-[var(--radius-lg)] border border-[var(--color-primary)]/30 bg-[var(--color-primary-soft)] p-4 text-sm font-semibold text-[var(--color-primary)] transition-transform hover:-translate-y-0.5"
+          >
+            <FileSearch className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>PYQs &amp; Predictor</span>
+          </Link>
           <Link
             href="/teacher"
-            className="rounded-[var(--radius-lg)] border border-[var(--color-primary)]/30 bg-[var(--color-primary-soft)] p-4 text-sm font-semibold text-[var(--color-primary)] transition-transform hover:-translate-y-0.5"
+            className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 text-sm font-semibold text-[var(--text-primary)] transition-transform hover:-translate-y-0.5 hover:border-[var(--color-primary)]/40"
           >
             Ask AI Teacher
           </Link>

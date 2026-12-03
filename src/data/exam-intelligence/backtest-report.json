@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-12-03T08:47:33.369597+00:00",
+  "totalQuestionsEvaluated": 3711,
+  "subjectsWithMultiYearBacktest": 3,
+  "subjects": [
+    {
+      "subjectId": "c10-science",
+      "datasetSize": 731,
+      "boardYears": [
+        2024,
+        2025,
+        2026
+      ],
+      "folds": [
+        {
+          "testYear": 2025,
+          "trainYears": [
+            2024
+          ],
+          "trainCount": 263,
+          "testConceptCount": 2,
+          "baselinePrecisionAt5": 0.2,
+          "modelPrecisionAt5": 0.2,
+          "modelRecallAt5": 0.5,
+          "modelF1At5": 0.286,
+          "brierScore": 0.351,
+          "calibrationError": 0.521
+        },
+        {
+          "testYear": 2026,
+          "trainYears": [
+            2024,
+            2025
+          ],
+          "trainCount": 407,
+          "testConceptCount": 10,
+          "baselinePrecisionAt5": 0.6,
+          "modelPrecisionAt5": 0.4,
+          "modelRecallAt5": 0.2,
+          "modelF1At5": 0.267,
+          "brierScore": 0.272,
+          "calibrationError": 0.222
+        }
+      ],
+      "avgBaselinePrecisionAt5": 0.4,
+      "avgModelPrecisionAt5": 0.3,
+      "avgModelRecallAt5": 0.35,
+      "avgModelF1At5": 0.276,
+      "avgBrierScore": 0.311,
+      "avgCalibrationError": 0.371
+    },
+    {
+      "subjectId": "c12-chemistry",
+      "datasetSize": 307,
+      "boardYears": [
+        2025,
+        2026
+      ],
+      "folds": [
+        {
+          "testYear": 2026,
+          "trainYears": [
+            2025
+          ],
+          "trainCount": 183,
+          "testConceptCount": 6,
+          "baselinePrecisionAt5": 0.8,
+          "modelPrecisionAt5": 0.8,
+          "modelRecallAt5": 0.667,
+          "modelF1At5": 0.727,
+          "brierScore": 0.146,
+          "calibrationError": 0.086
+        }
+      ],
+      "avgBaselinePrecisionAt5": 0.8,
+      "avgModelPrecisionAt5": 0.8,
+      "avgModelRecallAt5": 0.667,
+      "avgModelF1At5": 0.727,
+      "avgBrierScore": 0.146,
+      "avgCalibrationError": 0.086
+    },
+    {
+      "subjectId": "c12-physics",
+      "datasetSize": 342,
+      "boardYears": [
+        2023,
+        2024,
+        2026
+      ],
+      "folds": [
+        {
+          "testYear": 2024,
+          "trainYears": [
+            2023
+          ],
+          "trainCount": 122,
+          "testConceptCount": 4,
+          "baselinePrecisionAt5": 0.4,
+          "modelPrecisionAt5": 0.4,
+          "modelRecallAt5": 0.5,
+          "modelF1At5": 0.444,
+          "brierScore": 0.325,
+          "calibrationError": 0.314
+        },
+        {
+          "testYear": 2026,
+          "trainYears": [
+            2023,
+            2024
+          ],
+          "trainCount": 215,
+          "testConceptCount": 8,
+          "baselinePrecisionAt5": 1.0,
+          "modelPrecisionAt5": 1.0,
+          "modelRecallAt5": 0.625,
+          "modelF1At5": 0.769,
+          "brierScore": 0.269,
+          "calibrationError": 0.439
+        }
+      ],
+      "avgBaselinePrecisionAt5": 0.7,
+      "avgModelPrecisionAt5": 0.7,
+      "avgModelRecallAt5": 0.562,
+      "avgModelF1At5": 0.607,
+      "avgBrierScore": 0.297,
+      "avgCalibrationError": 0.377
+    }
+  ]
+}

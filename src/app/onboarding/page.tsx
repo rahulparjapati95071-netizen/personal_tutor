@@ -83,6 +83,12 @@ function OnboardingWizardForm({
   const [classLevel, setClassLevel] = useState<ClassOption>(
     initialProfile?.preferences?.classLevel ?? "Class 10"
   );
+  const [examTargetDate, setExamTargetDate] = useState<string>(
+    initialProfile?.preferences?.examTargetDate ?? ""
+  );
+  const [dailyGoalMinutes, setDailyGoalMinutes] = useState<number>(
+    initialProfile?.preferences?.dailyGoalMinutes ?? 45
+  );
   const [language, setLanguage] = useState<LanguageCode>(
     initialProfile?.preferences?.language ?? "en"
   );
@@ -157,11 +163,13 @@ function OnboardingWizardForm({
         preferences: {
           board,
           classLevel,
+          academicSession: "2026-27",
+          examTargetDate: examTargetDate.trim() || undefined,
           language,
           subjects,
           goals,
           learningLevel,
-          dailyGoalMinutes: initialProfile?.preferences?.dailyGoalMinutes ?? 45,
+          dailyGoalMinutes,
           remindersEnabled: initialProfile?.preferences?.remindersEnabled ?? true,
         },
       });
@@ -332,8 +340,8 @@ function OnboardingWizardForm({
             {step === 3 && (
               <div className="space-y-4">
                 <h1 className="text-2xl font-bold">Which class are you studying in?</h1>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {(["Class 9", "Class 10"] as ClassOption[]).map((cls) => (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {(["Class 9", "Class 10", "Class 12"] as ClassOption[]).map((cls) => (
                     <button
                       key={cls}
                       type="button"
@@ -347,10 +355,50 @@ function OnboardingWizardForm({
                     >
                       <span className="text-lg font-bold">{cls}</span>
                       <span className="text-xs text-[var(--text-secondary)]">
-                        {cls === "Class 10" ? "Board exam foundation" : "Core high-school concepts"}
+                        {cls === "Class 12"
+                          ? "Senior Secondary Boards"
+                          : cls === "Class 10"
+                            ? "Secondary Board Exam"
+                            : "Core foundation"}
                       </span>
                     </button>
                   ))}
+                </div>
+                <div className="grid gap-3 pt-2 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="onboard-daily-mins"
+                      className="mb-1 block text-xs font-medium text-[var(--text-secondary)]"
+                    >
+                      Daily study availability (minutes)
+                    </label>
+                    <input
+                      id="onboard-daily-mins"
+                      type="number"
+                      min={15}
+                      max={240}
+                      value={dailyGoalMinutes}
+                      onChange={(e) =>
+                        setDailyGoalMinutes(Math.max(15, Math.min(240, Number(e.target.value) || 45)))
+                      }
+                      className="min-h-[40px] w-full rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-main)] px-3 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="onboard-exam-date"
+                      className="mb-1 block text-xs font-medium text-[var(--text-secondary)]"
+                    >
+                      Target exam date (optional)
+                    </label>
+                    <input
+                      id="onboard-exam-date"
+                      type="date"
+                      value={examTargetDate}
+                      onChange={(e) => setExamTargetDate(e.target.value)}
+                      className="min-h-[40px] w-full rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-main)] px-3 text-sm"
+                    />
+                  </div>
                 </div>
               </div>
             )}
@@ -485,8 +533,15 @@ function OnboardingWizardForm({
                     <strong>{subjects.length}</strong> selected subjects.
                   </p>
                 </div>
-                <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--bg-main)] p-4 text-left text-xs text-[var(--text-secondary)]">
-                  Daily goal defaults to <strong>45 minutes</strong>—you can customize it or edit any preference anytime in Settings.
+                <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--bg-main)] p-4 text-left text-xs text-[var(--text-secondary)] space-y-1.5">
+                  <p>
+                    Daily goal set to <strong>{dailyGoalMinutes} minutes</strong> for the{" "}
+                    <strong>2026–27</strong> academic session.
+                  </p>
+                  <p>
+                    Free plan includes 15 daily AI teacher messages, CBSE Exam Intelligence PYQs,
+                    practice quizzes, and study planning—editable anytime in Settings.
+                  </p>
                 </div>
               </div>
             )}
@@ -507,10 +562,21 @@ function OnboardingWizardForm({
               )}
 
               {step < TOTAL_STEPS ? (
-                <Button type="button" onClick={handleNext}>
-                  <span>Continue</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Button>
+                <div className="flex items-center gap-2">
+                  {(step === 6 || step === 7) && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      onClick={() => setStep((s) => Math.min(TOTAL_STEPS, s + 1))}
+                    >
+                      Skip
+                    </Button>
+                  )}
+                  <Button type="button" onClick={handleNext}>
+                    <span>Continue</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                </div>
               ) : (
                 <Button type="button" onClick={handleFinish} disabled={saving}>
                   {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}

@@ -6,9 +6,12 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Bookmark,
   BookOpen,
+  BookX,
   CalendarClock,
   ClipboardCheck,
   CreditCard,
+  FileCheck2,
+  FileSearch,
   GraduationCap,
   Home,
   LineChart,
@@ -16,6 +19,7 @@ import {
   LogOut,
   MessageSquareText,
   Moon,
+  RotateCw,
   Search,
   Settings,
   Sun,
@@ -99,6 +103,10 @@ function AppShellInner({ title, children }: AppShellProps) {
 
   const navItems = [
     { href: "/dashboard", label: "Dashboard", icon: Home },
+    { href: "/exam-intelligence", label: "CBSE Exam Intelligence", icon: FileSearch },
+    { href: "/answer-evaluator", label: "AI Board Examiner", icon: FileCheck2 },
+    { href: "/mistake-book", label: "Mistake Book", icon: BookX },
+    { href: "/revision", label: "Smart Revision", icon: RotateCw },
     { href: "/teacher", label: "AI Teacher", icon: MessageSquareText },
     { href: "/subjects", label: "My Subjects", icon: BookOpen },
     { href: "/practice", label: "Practice", icon: ClipboardCheck },
@@ -319,6 +327,19 @@ function AppShellInner({ title, children }: AppShellProps) {
           >
             <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
             <span>Practice</span>
+          </Link>
+
+          <Link
+            href="/exam-intelligence"
+            className={cn(
+              "flex flex-col items-center gap-0.5 px-2.5 py-1 text-[11px] font-medium",
+              pathname.startsWith("/exam-intelligence")
+                ? "text-[var(--color-primary)] font-semibold"
+                : "text-[var(--text-muted)]"
+            )}
+          >
+            <FileSearch className="h-4 w-4" aria-hidden="true" />
+            <span>PYQs</span>
           </Link>
 
           <Link

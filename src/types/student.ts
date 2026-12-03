@@ -3,7 +3,7 @@ import type { LearningMemoryItem, TopicWeaknessRecord } from "@/lib/ai/learning-
 import type { StudyPlanTask } from "@/lib/planner/study-planner";
 
 export type BoardOption = "CBSE" | "State Board" | "Other";
-export type ClassOption = "Class 9" | "Class 10";
+export type ClassOption = "Class 9" | "Class 10" | "Class 12";
 export type SubjectId = "math" | "science" | "social-science" | "english" | "hindi";
 export type LearningGoal =
   | "understand_concepts"
@@ -23,6 +23,8 @@ export interface ParentalConsentRecord {
 export interface StudentPreferences {
   board: BoardOption;
   classLevel: ClassOption;
+  academicSession?: string;
+  examTargetDate?: string;
   language: LanguageCode;
   subjects: SubjectId[];
   goals: LearningGoal[];
@@ -57,13 +59,21 @@ export interface ActivityRecord {
 }
 
 export interface SubscriptionRecord {
-  planId: "free" | "basic" | "pro" | "premium";
-  billingCycle: "monthly" | "annual";
-  status: "active" | "cancelled";
+  planId:
+    | "free"
+    | "student_plus"
+    | "board_exam_pass"
+    | "annual_student"
+    | "basic"
+    | "pro"
+    | "premium";
+  billingCycle: "monthly" | "annual" | "seasonal_90d" | "forever";
+  status: "active" | "cancelled" | "expired";
   sandboxMode: boolean;
   razorpayOrderId?: string;
   razorpayPaymentId?: string;
   startedAt: string;
+  expiresAt?: string;
   cancelledAt?: string;
 }
 

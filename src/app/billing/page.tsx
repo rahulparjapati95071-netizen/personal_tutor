@@ -13,8 +13,8 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { useAuth } from "@/components/providers/auth-provider";
-import { useLanguage } from "@/components/providers/language-provider";
-import { pricingPlans } from "@/config/pricing";
+import { cbseLaunchPlans, type CbseLaunchPlan } from "@/config/pricing";
+import { resolveEffectivePlanTier, type PlanTier } from "@/lib/ai/usage-manager";
 import {
   activateStudentSubscription,
   cancelStudentSubscription,
@@ -44,10 +44,8 @@ declare global {
 function BillingContent() {
   const searchParams = useSearchParams();
   const { user, profile, refreshProfile } = useAuth();
-  const { language } = useLanguage();
 
   const initialPlanParam = searchParams.get("plan");
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
   const [consentChecked, setConsentChecked] = useState(false);
   const [scriptLoaded, setScriptLoaded] = useState(false);
   const [processingPlan, setProcessingPlan] = useState<string | null>(null);
@@ -59,12 +57,16 @@ function BillingContent() {
 
   if (!profile || !user) return null;
 
-  const currentPlanId = profile.subscription?.planId ?? "free";
+  const currentPlanId = resolveEffectivePlanTier({
+    planId: profile.subscription?.planId as PlanTier | undefined,
+    status: profile.subscription?.status,
+    expiresAt: profile.subscription?.expiresAt,
+  });
   const isSandbox =
     (process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "").startsWith("rzp_test_");
 
-  async function handleUpgrade(planId: "basic" | "pro" | "premium") {
-    if (!user || !profile) return;
+  async function handleUpgrade(plan: CbseLaunchPlan) {
+    if (!user || !profile || plan.id === "free") return;
     setFeedback(null);
 
     if (!consentChecked) {
@@ -83,14 +85,21 @@ function BillingContent() {
       return;
     }
 
-    setProcessingPlan(planId);
+    const cycle =
+      plan.id === "board_exam_pass"
+        ? "seasonal_90d"
+        : plan.id === "annual_student"
+          ? "annual"
+          : "monthly";
+
+    setProcessingPlan(plan.id);
     try {
       const orderRes = await fetch("/api/payments/razorpay/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          planId,
-          billingCycle,
+          planId: plan.id,
+          billingCycle: cycle,
           uid: user.uid,
           consentAccepted: true,
         }),
@@ -110,8 +119,8 @@ function BillingContent() {
         key: orderData.keyId,
         amount: orderData.amount,
         currency: orderData.currency,
-        name: "VIDYAAI",
-        description: `${orderData.planName} Plan (${billingCycle})`,
+        name: "CBSE AI Study Coach",
+        description: `${orderData.planName} (${plan.durationLabel})`,
         order_id: orderData.orderId,
         prefill: {
           name: profile.name || "Student",
@@ -132,8 +141,9 @@ function BillingContent() {
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
                 ...response,
-                planId,
-                billingCycle,
+                uid: user.uid,
+                planId: plan.id,
+                billingCycle: cycle,
               }),
             });
             const verifyData = await verifyRes.json();
@@ -147,16 +157,17 @@ function BillingContent() {
 
             await activateStudentSubscription({
               uid: user.uid,
-              planId,
-              billingCycle,
+              planId: plan.id as "student_plus" | "board_exam_pass" | "annual_student",
+              billingCycle: cycle,
               sandboxMode: Boolean(verifyData.sandboxMode),
               orderId: verifyData.orderId,
               paymentId: verifyData.paymentId,
+              expiresAt: verifyData.expiresAt,
             });
             await refreshProfile();
             setFeedback({
               type: "success",
-              text: `Payment verified! Your ${orderData.planName} plan (${billingCycle}) is now active.`,
+              text: `Payment verified! Your ${orderData.planName} (${plan.durationLabel}) is now active.`,
             });
           } catch {
             setFeedback({
@@ -284,7 +295,7 @@ function BillingContent() {
           </div>
         )}
 
-        {/* Billing Cycle + Explicit Consent */}
+        {/* Explicit Consent */}
         <div className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:flex-row sm:items-center sm:justify-between">
           <label className="flex items-start gap-2.5 text-sm text-[var(--text-primary)] cursor-pointer">
             <input
@@ -296,42 +307,15 @@ function BillingContent() {
             <span>
               <ShieldCheck className="mr-1 inline h-4 w-4 text-[var(--color-success)]" />
               I confirm student/parent consent to test or activate the selected plan via Razorpay
-              {isSandbox ? " (Sandbox Test Mode — no real money charged)" : ""}.
+              {isSandbox ? " (Sandbox Test Mode — no real money charged)" : ""}. Upgrade preserves all
+              your existing study history, Mistake Book, and PYQ bookmarks.
             </span>
           </label>
-
-          <div className="inline-flex w-fit shrink-0 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--bg-main)] p-1">
-            <button
-              type="button"
-              onClick={() => setBillingCycle("monthly")}
-              className={cn(
-                "min-h-[36px] rounded-[var(--radius-sm)] px-3 text-xs font-medium cursor-pointer",
-                billingCycle === "monthly"
-                  ? "bg-[var(--color-primary)] text-white"
-                  : "text-[var(--text-secondary)]"
-              )}
-            >
-              Monthly
-            </button>
-            <button
-              type="button"
-              onClick={() => setBillingCycle("annual")}
-              className={cn(
-                "min-h-[36px] rounded-[var(--radius-sm)] px-3 text-xs font-medium cursor-pointer",
-                billingCycle === "annual"
-                  ? "bg-[var(--color-primary)] text-white"
-                  : "text-[var(--text-secondary)]"
-              )}
-            >
-              Annual
-            </button>
-          </div>
         </div>
 
         {/* Plans Grid */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {pricingPlans.map((plan) => {
-            const price = billingCycle === "monthly" ? plan.monthlyInr : plan.annualInr;
+          {cbseLaunchPlans.map((plan) => {
             const isCurrent = currentPlanId === plan.id;
             const isPreselected = initialPlanParam === plan.id;
 
@@ -340,34 +324,37 @@ function BillingContent() {
                 key={plan.id}
                 className={cn(
                   "flex flex-col justify-between",
-                  (isCurrent || isPreselected || plan.highlighted) &&
+                  (isCurrent || isPreselected || plan.recommended) &&
                     "border-[var(--color-primary)]"
                 )}
               >
                 <CardHeader>
                   <div className="flex items-center justify-between gap-2">
-                    <CardTitle className="text-lg font-hindi-safe">
-                      {plan.name[language]}
-                    </CardTitle>
-                    {isCurrent && <Badge variant="success">Active</Badge>}
+                    <CardTitle className="text-lg">{plan.name}</CardTitle>
+                    {isCurrent ? (
+                      <Badge variant="success">Active</Badge>
+                    ) : plan.recommended ? (
+                      <Badge variant="primary">Recommended</Badge>
+                    ) : null}
                   </div>
                   <p className="text-2xl font-bold text-[var(--text-primary)]">
-                    {price === 0 ? "₹0" : `₹${price}`}
+                    {plan.priceInr === 0 ? "₹0" : `₹${plan.priceInr}`}
                     <span className="ml-1 text-xs font-normal text-[var(--text-muted)]">
-                      {price === 0 ? "Forever" : billingCycle === "monthly" ? "/ mo" : "/ yr"}
+                      / {plan.durationLabel}
                     </span>
                   </p>
+                  <CardDescription className="text-xs">{plan.summary}</CardDescription>
                 </CardHeader>
 
                 <CardContent className="flex flex-1 flex-col justify-between space-y-5">
                   <ul className="space-y-2">
-                    {plan.features[language].map((feat, idx) => (
+                    {plan.features.map((feat, idx) => (
                       <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm">
                         <Check
                           className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-success)]"
                           aria-hidden="true"
                         />
-                        <span className="text-[var(--text-secondary)] font-hindi-safe">{feat}</span>
+                        <span className="text-[var(--text-secondary)]">{feat}</span>
                       </li>
                     ))}
                   </ul>
@@ -379,16 +366,16 @@ function BillingContent() {
                   ) : (
                     <Button
                       type="button"
-                      variant={plan.highlighted ? "primary" : "outline"}
+                      variant={plan.recommended ? "primary" : "outline"}
                       disabled={isCurrent || processingPlan !== null}
-                      onClick={() => handleUpgrade(plan.id as "basic" | "pro" | "premium")}
+                      onClick={() => handleUpgrade(plan)}
                       className="w-full"
                     >
                       {processingPlan === plan.id && (
                         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                       )}
                       <span>
-                        {isCurrent ? "Current Plan" : `Pay ₹${price} (Razorpay)`}
+                        {isCurrent ? "Current Plan" : `Pay ₹${plan.priceInr} (${plan.durationLabel})`}
                       </span>
                     </Button>
                   )}

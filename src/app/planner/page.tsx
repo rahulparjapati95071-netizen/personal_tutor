@@ -7,6 +7,7 @@ import { useAuth } from "@/components/providers/auth-provider";
 import { saveStudentStudyPlan } from "@/lib/database/student-service";
 import {
   generateRealisticStudyPlan,
+  rebalanceStudyPlanForMissedTasks,
   type StudyPlanTask,
 } from "@/lib/planner/study-planner";
 import type { StoredStudyPlan, SubjectId } from "@/types/student";
@@ -83,6 +84,33 @@ function PlannerContent() {
     });
     setTasks(generated);
     await persistPlan(generated);
+  }
+
+  async function handleRebalance() {
+    if (!profile) return;
+    const weakNames = (profile.weaknesses ?? []).map((w) => w.topic);
+    const difficultTopics = Array.from(
+      new Set([
+        ...weakNames,
+        ...difficultInput
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+      ])
+    ).slice(0, 6);
+
+    const rebalanced = rebalanceStudyPlanForMissedTasks({
+      existingTasks: tasks,
+      input: {
+        dailyMinutes,
+        examDate,
+        subjects: profile.preferences.subjects,
+        difficultTopics,
+        preferredSlot,
+      },
+    });
+    setTasks(rebalanced);
+    await persistPlan(rebalanced);
   }
 
   async function handleToggleTask(taskId: string) {
@@ -202,6 +230,11 @@ function PlannerContent() {
                 {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                 <span>Generate Realistic Weekly Plan</span>
               </Button>
+              {tasks.length > 0 && (
+                <Button type="button" variant="outline" disabled={saving} onClick={handleRebalance}>
+                  Rebalance Missed &amp; Weak Topics
+                </Button>
+              )}
               {savedNotice && (
                 <span className="text-xs font-medium text-[var(--color-success)]">
                   {savedNotice}

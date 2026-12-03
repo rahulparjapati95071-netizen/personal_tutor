@@ -5,7 +5,7 @@ import { checkRateLimit } from "@/lib/security/rate-limit";
 
 const quizRequestSchema = z.object({
   uid: z.string().min(3),
-  classLevel: z.enum(["Class 9", "Class 10"]),
+  classLevel: z.enum(["Class 9", "Class 10", "Class 12"]),
   subjectId: z.enum(["math", "science", "social-science", "english", "hindi"]),
   chapterId: z.string().optional(),
   count: z.number().int().min(1).max(30),

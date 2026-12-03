@@ -8,8 +8,15 @@ import {
 } from "@/lib/payments/razorpay";
 
 const createOrderSchema = z.object({
-  planId: z.enum(["basic", "pro", "premium"]),
-  billingCycle: z.enum(["monthly", "annual"]),
+  planId: z.enum([
+    "student_plus",
+    "board_exam_pass",
+    "annual_student",
+    "basic",
+    "pro",
+    "premium",
+  ]),
+  billingCycle: z.enum(["monthly", "annual", "seasonal_90d", "forever"]),
   uid: z.string().min(4),
   consentAccepted: z.literal(true),
 });
@@ -59,13 +66,15 @@ export async function POST(request: Request) {
       },
     });
 
+    const planName = typeof plan.name === "string" ? plan.name : plan.name.en;
+
     return NextResponse.json({
       orderId: order.id,
       amount: order.amount,
       currency: order.currency,
       keyId,
       sandboxMode,
-      planName: plan.name.en,
+      planName,
     });
   } catch {
     return NextResponse.json(

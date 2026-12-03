@@ -23,6 +23,7 @@ function getTodayDateString(): string {
 export const defaultStudentPreferences: StudentPreferences = {
   board: "CBSE",
   classLevel: "Class 10",
+  academicSession: "2026-27",
   language: "en",
   subjects: ["math", "science"],
   goals: ["understand_concepts"],
@@ -247,11 +248,12 @@ export async function recordChapterStudy(params: {
 
 export async function activateStudentSubscription(params: {
   uid: string;
-  planId: "basic" | "pro" | "premium";
-  billingCycle: "monthly" | "annual";
+  planId: "student_plus" | "board_exam_pass" | "annual_student" | "basic" | "pro" | "premium";
+  billingCycle: "monthly" | "annual" | "seasonal_90d" | "forever";
   sandboxMode: boolean;
   orderId: string;
   paymentId: string;
+  expiresAt?: string;
 }): Promise<void> {
   const db = getFirebaseDb();
   if (!db) throw new Error("Database is not configured.");
@@ -269,6 +271,7 @@ export async function activateStudentSubscription(params: {
     razorpayOrderId: params.orderId,
     razorpayPaymentId: params.paymentId,
     startedAt: now,
+    expiresAt: params.expiresAt,
   };
 
   const activityItem: ActivityRecord = {

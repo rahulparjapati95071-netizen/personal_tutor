@@ -222,3 +222,117 @@ export const pricingPlans: PricingPlan[] = [
     },
   },
 ];
+
+export interface CbseLaunchPlan {
+  id: "free" | "student_plus" | "board_exam_pass" | "annual_student";
+  name: string;
+  priceInr: number;
+  durationDays: number | null;
+  durationLabel: string;
+  recommended?: boolean;
+  summary: string;
+  limits: {
+    dailyAiMessages: number;
+    monthlyEvaluations: number;
+    monthlyMockTests: number;
+    fullPyqAccess: boolean;
+    mistakeBookLimit: number | null;
+  };
+  features: string[];
+}
+
+/**
+ * Configurable CBSE Freemium Launch Plans (Phase 8).
+ * Server overrides from Firestore `system_settings/plans` take precedence at runtime.
+ */
+export const cbseLaunchPlans: CbseLaunchPlan[] = [
+  {
+    id: "free",
+    name: "Free",
+    priceInr: 0,
+    durationDays: null,
+    durationLabel: "Forever",
+    summary: "Essential AI Tutor, starter PYQ explorer, and basic progress tracking.",
+    limits: {
+      dailyAiMessages: 15,
+      monthlyEvaluations: 2,
+      monthlyMockTests: 2,
+      fullPyqAccess: false,
+      mistakeBookLimit: 25,
+    },
+    features: [
+      "15 daily AI Tutor messages (EN / HI / Hinglish)",
+      "Basic Notes Studio & chapter guides",
+      "Limited PYQ Library access",
+      "2 AI Board Examiner evaluations / month",
+      "2 Mock Tests / month & basic Mistake Book",
+    ],
+  },
+  {
+    id: "student_plus",
+    name: "Student Plus",
+    priceInr: 99,
+    durationDays: 30,
+    durationLabel: "30 days",
+    summary: "Full PYQ library, Smart Revision Engine, and Adaptive Study Planner.",
+    limits: {
+      dailyAiMessages: 60,
+      monthlyEvaluations: 15,
+      monthlyMockTests: 10,
+      fullPyqAccess: true,
+      mistakeBookLimit: null,
+    },
+    features: [
+      "60 daily AI Tutor messages",
+      "Full verified CBSE PYQ Library & Interactive PDF Reader",
+      "15 AI Board Examiner evaluations / month",
+      "10 Mock Tests / month & Full Mistake Book",
+      "Smart Revision Engine & Adaptive Study Planner",
+    ],
+  },
+  {
+    id: "board_exam_pass",
+    name: "Board Exam Pass",
+    priceInr: 299,
+    durationDays: 90,
+    durationLabel: "90 days",
+    recommended: true,
+    summary: "Recommended seasonal pass for final board exam preparation & deep practice.",
+    limits: {
+      dailyAiMessages: 180,
+      monthlyEvaluations: 45,
+      monthlyMockTests: 30,
+      fullPyqAccess: true,
+      mistakeBookLimit: null,
+    },
+    features: [
+      "Everything in Student Plus",
+      "180 daily AI Tutor messages & 45 AI evaluations / month",
+      "30 Mock Exams / month with board-pattern breakdown",
+      "Exam Readiness Dashboard & 2027 Pattern Predictor",
+      "Personalised 90-day revision sprint plan",
+    ],
+  },
+  {
+    id: "annual_student",
+    name: "Annual Student Plan",
+    priceInr: 699,
+    durationDays: 365,
+    durationLabel: "365 days",
+    summary: "Year-round CBSE preparation, long-term mistake memory, and highest allowances.",
+    limits: {
+      dailyAiMessages: 250,
+      monthlyEvaluations: 120,
+      monthlyMockTests: 80,
+      fullPyqAccess: true,
+      mistakeBookLimit: null,
+    },
+    features: [
+      "Everything in Student Plus for a full academic year",
+      "250 daily AI Tutor messages & 120 AI evaluations / month",
+      "80 Mock Tests / month across Class 10 & 12 subjects",
+      "Year-round Mistake Book & revision history",
+      "Priority curriculum & SQP updates",
+    ],
+  },
+];
