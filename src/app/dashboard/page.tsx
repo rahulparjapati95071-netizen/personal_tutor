@@ -111,22 +111,13 @@ function DashboardContent() {
               </p>
             </div>
             {recommendedSubject && recommendedChapter && (
-              <div className="flex flex-wrap gap-2">
-                <Link
-                  href="/ncert-intelligence"
-                  className={buttonVariants({ variant: "outline", size: "md" })}
-                >
-                  <BookOpen className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
-                  <span>NCERT Intelligence</span>
-                </Link>
-                <Link
-                  href={`/subjects/${recommendedSubject.id}/${recommendedChapter.id}`}
-                  className={buttonVariants({ variant: "primary", size: "md" })}
-                >
-                  <span>Open Recommended Lesson</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
+              <Link
+                href={`/subjects/${recommendedSubject.id}/${recommendedChapter.id}`}
+                className={buttonVariants({ variant: "primary", size: "md" })}
+              >
+                <span>Open Recommended Lesson</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             )}
           </div>
         </section>
